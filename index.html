@@ -20,7 +20,7 @@
      page.js, so browsers do not keep an old cached copy of one file next to a new copy of another.
      Also bump the two ?v= values in the <noscript> fallback below. -->
 <script>
-window.ASSET_VERSION = "20261130v4";
+window.ASSET_VERSION = "20261130v5";
 // preview only: ?layout=standard shows the 16px abstract under a full-size teaser. Remove once chosen.
 if (/layout=standard/.test(location.search)) document.documentElement.classList.add("std");
 (function (v) {
@@ -63,7 +63,7 @@ if (/layout=standard/.test(location.search)) document.documentElement.classList.
   <nav class="linkrow" data-links aria-label="Leaderboard, paper, code and models"></nav>
   <figure class="mosaic-fig">
     <div class="mosaic" id="mosaic" aria-label="21 images, each drawn by a program"></div>
-    <figcaption>An LLM writes a program. A fixed renderer draws it. Select an image to read its program.</figcaption>
+    <figcaption>In code-based image generation (CIG), an LLM writes a program and a fixed renderer draws it. Select an image to read its program.</figcaption>
   </figure>
 </header>
 

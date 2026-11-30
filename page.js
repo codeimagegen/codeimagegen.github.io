@@ -1616,12 +1616,13 @@ async function initLeaderboard() {
   };
   // Colour says the model type: image models (warm), LLMs (cool), ours (the reward colour of a GRPO row; neutral for base and SFT).
   const rewardOf = (m) => (m.name.match(/GRPO (IR|PR|IPR|avgR)$/) || [])[1];
-  // Short names of our models for the table and phone rows: "Qwen-27B IPR" = Qwen3.8-27B + SFT + GRPO IPR.
+  // Short names for the table and phone rows: "Pictor-27B" = Qwen3.8-27B + SFT + GRPO IPR, "Pictor-27B-IR" = + GRPO IR.
   // The full name stays in tooltips, labels for screen readers, the viewer, compare and the hash.
   const abbr = (m) => {
     const x = m.name.match(/^Qwen3\.\d+-(\d+B)( \+ SFT)?(?: \+ GRPO (IR|PR|IPR|avgR))?$/);
-    if (x && x[1] === "27B" && x[3] === "IPR") return "Pictor-27B"; // ponytail: the released model has a name; the rest stay comparison models.
-    return x ? `Qwen-${x[1]}${x[3] ? " " + x[3] : x[2] ? " SFT" : ""}` : m.name.replace(/([ -])Flash$/, "$1F");
+    // Our trained models carry the Pictor names of the Hugging Face repos (IPR is the plain name); base models stay Qwen.
+    if (x && x[2]) return `Pictor-${x[1]}${x[3] === "IPR" ? "" : "-" + (x[3] || "SFT")}`;
+    return x ? `Qwen-${x[1]}` : m.name.replace(/([ -])Flash$/, "$1F");
   };
   // ponytail: image models are marked by a small picture symbol before the name, not by colour.
   const IMG_MARK = '<svg class="im-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>';
@@ -1718,7 +1719,7 @@ async function initLeaderboard() {
       `<th scope="col" class="rk">Rank</th><th scope="col" class="imgc">Images</th>${cols.map(th).join("")}</tr></thead><tbody>`;
     const row = (m) => {
       const has = hasImgs(m), isOpen = has && st.expanded === m.name;
-      const label = st.sort === "paper" && m.short ? m.short : abbr(m);
+      const label = abbr(m); // ponytail: Pictor names in every sort order
       const name = nameHTML(m, label, `nm-t${st.sort === "paper" && m.indent ? " ind" + m.indent : ""}`) +
         typePill(m) + openPill(m) + (m.link ? `<a class="mlink" href="${esc(m.link)}" title="Model on Hugging Face">Model</a>` : "") +
         "";
