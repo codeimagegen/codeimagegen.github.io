@@ -1,0 +1,115 @@
+{
+ "prompt": "four pink elephants",
+ "case_id": "geneval2-0095-05",
+ "model": "SFT-1100 (an earlier SFT checkpoint of Qwen3.8-27B, not the paper's final SFT); this is what the paper calls \"68 correct programs from an earlier SFT model\"",
+ "source_program": "results/t2i-bo8-20261104/run/arms/t2i-sft-1100/programs/geneval2-0095-05.js (byte-identical to experiments/why_reading/m7/programs/geneval2-0095-05.orig.js)",
+ "source_removed_program": "experiments/why_reading/m7/programs/geneval2-0095-05.drop.js",
+ "js": "hide/elephants.js",
+ "png": "hide/elephants.png",
+ "js_removed": "hide/elephants-removed.js",
+ "png_removed": "hide/elephants-removed.png",
+ "function_to_disable": "elephant",
+ "how": "M7 \"drop\" edit: the first call of elephant() returns early. Added line at the top of the function body: if ((globalThis.__m7 = (globalThis.__m7 || 0) + 1) === 1) return;  The first call is elephant(103, 270, 0.78, 1, 1, 0.82) (left distant elephant). The program has no Math.random, so deleting that call line gives the same image. Call sites: elephant(103,270,...), elephant(405,274,...), elephant(178,349,...), elephant(329,353,...).",
+ "render_check": "Both PNGs re-rendered here with renderer/render_baseline.js (renderInPage, 512x512, settle); pixel-identical to experiments/why_reading/m7/png/geneval2-0095-05.{orig,drop}.png. 7,811 pixels change.",
+ "judge": "GPT-6.1 Sol, medium effort, training prompts of experiments/why_reading/judge.mjs, comments stripped; 0-100. One call per cell.",
+ "scores": {
+  "original": {
+   "PR": 91,
+   "IR": 99,
+   "IPR": 94
+  },
+  "original_scored_again": {
+   "PR": 92,
+   "IR": 98,
+   "IPR": 95
+  },
+  "missing_from_image_only": {
+   "PR": 91,
+   "PR_note": "same input as original, not re-called (0 change by construction)",
+   "IR": 48,
+   "IPR": 58
+  },
+  "removed_in_program_and_image": {
+   "PR": 44,
+   "IR": 45,
+   "IPR": 48
+  },
+  "renamed_in_program": {
+   "PR": 88,
+   "IR": 99,
+   "IR_note": "same input as original",
+   "IPR": 94
+  }
+ },
+ "scores_source": "experiments/why_reading/m7/judgements/score-{code,image,imagecode}/geneval2-0095-05.{orig,orig2,hide,drop,swap}.json",
+ "aggregate_68_programs": {
+  "source": "experiments/why_reading/M7.md (paper/arxiv/supp/single-input-errors.tex tab:supp-onechange)",
+  "mean_original": {
+   "PR": 80.6,
+   "IPR": 79.2,
+   "IR": 87.3
+  },
+  "scored_again": {
+   "PR": [
+    0.0,
+    -0.9,
+    1.0
+   ],
+   "IPR": [
+    0.1,
+    -0.7,
+    0.9
+   ],
+   "IR": [
+    0.5,
+    -0.6,
+    1.5
+   ]
+  },
+  "one_object_removed": {
+   "PR": [
+    -25.2,
+    -29.3,
+    -21.0
+   ],
+   "IPR": [
+    -21.0,
+    -25.4,
+    -16.5
+   ],
+   "IR": [
+    -27.9,
+    -31.9,
+    -23.9
+   ]
+  },
+  "missing_from_image": {
+   "PR": 0,
+   "IPR": [
+    -20.0,
+    -23.3,
+    -16.6
+   ],
+   "IR": [
+    -29.0,
+    -33.0,
+    -25.0
+   ]
+  },
+  "renamed_in_program": {
+   "PR": [
+    -0.7,
+    -2.9,
+    1.3
+   ],
+   "IPR": [
+    0.8,
+    -0.1,
+    1.6
+   ],
+   "IR": 0
+  },
+  "format": "[mean change, CI lo, CI hi], judge points"
+ },
+ "alternative": "geneval2-0226-03 \"a pink toy to the left of three trumpets\" (function trumpet-named; IR 98->48, IPR 94->62 on missing-from-image) in the same m7 folder."
+}

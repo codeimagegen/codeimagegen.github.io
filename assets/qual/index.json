@@ -1,0 +1,590 @@
+{
+ "source": "docs/figures/t2i_qual_rewards/ (images of paper/arxiv/figures/images/t2i_qual_rewards.pdf, layout docs/figures/t2i_qual_rewards.tex; columns in paper order)",
+ "note": "Scores from the eval cases.jsonl files where the policy row exists; null when not found locally.",
+ "rows": [
+  {
+   "case_id": "geneval2-0375-00",
+   "benchmark": "geneval2",
+   "prompt": "five yellow zebras and two yellow dogs",
+   "cells": [
+    {
+     "policy": "qwen-pretrained",
+     "label": "Base (Qwen3.8-27B)",
+     "img": "qual/geneval2-0375-qwen-pretrained.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0375-qwen-pretrained.jpg",
+     "status": "ok",
+     "geneval_gm": 0.0019185627951574576,
+     "geneval_am": 0.3138691424992887,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    {
+     "policy": "sft-r64-nococo-2ep",
+     "label": "+ SFT",
+     "img": "qual/geneval2-0375-sft-r64-nococo-2ep.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0375-sft-r64-nococo-2ep.jpg",
+     "status": "ok",
+     "geneval_gm": 0.3048677267078021,
+     "geneval_am": 0.583497812712946,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    {
+     "policy": "image",
+     "label": "+ GRPO IR",
+     "img": "qual/geneval2-0375-image.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0375-image.jpg",
+     "status": "ok",
+     "geneval_gm": 0.46404128612776874,
+     "geneval_am": 0.7620121678281785,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    {
+     "policy": "code",
+     "label": "+ GRPO PR",
+     "img": "qual/geneval2-0375-code.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0375-code.jpg",
+     "status": "ok",
+     "geneval_gm": 0.8860712912929125,
+     "geneval_am": 0.9128710702873107,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    {
+     "policy": "combined",
+     "label": "+ GRPO avgR",
+     "img": "qual/geneval2-0375-combined.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0375-combined.jpg",
+     "status": "ok",
+     "geneval_gm": 0.9823938962323703,
+     "geneval_am": 0.9830556803793479,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    {
+     "policy": "imagecode",
+     "label": "+ GRPO IPR",
+     "img": "qual/geneval2-0375-imagecode.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0375-imagecode.jpg",
+     "status": "ok",
+     "geneval_gm": 0.9277751178547735,
+     "geneval_am": 0.9363646925447956,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    }
+   ]
+  },
+  {
+   "case_id": "geneval2-0193-00",
+   "benchmark": "geneval2",
+   "prompt": "a pig to the left of five flamingos",
+   "cells": [
+    {
+     "policy": "qwen-pretrained",
+     "label": "Base (Qwen3.8-27B)",
+     "img": "qual/geneval2-0193-qwen-pretrained.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0193-qwen-pretrained.jpg",
+     "status": "ok",
+     "geneval_gm": 9.862789291470058e-05,
+     "geneval_am": 0.40459581233457176,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    {
+     "policy": "sft-r64-nococo-2ep",
+     "label": "+ SFT",
+     "img": "qual/geneval2-0193-sft-r64-nococo-2ep.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0193-sft-r64-nococo-2ep.jpg",
+     "status": "ok",
+     "geneval_gm": 0.7689854755639448,
+     "geneval_am": 0.8537799831590438,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    {
+     "policy": "image",
+     "label": "+ GRPO IR",
+     "img": "qual/geneval2-0193-image.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0193-image.jpg",
+     "status": "ok",
+     "geneval_gm": 0.9993235613329007,
+     "geneval_am": 0.9993244758674118,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    {
+     "policy": "code",
+     "label": "+ GRPO PR",
+     "img": "qual/geneval2-0193-code.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0193-code.jpg",
+     "status": "ok",
+     "geneval_gm": 0.8183566045813758,
+     "geneval_am": 0.873407385202416,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    {
+     "policy": "combined",
+     "label": "+ GRPO avgR",
+     "img": "qual/geneval2-0193-combined.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0193-combined.jpg",
+     "status": "ok",
+     "geneval_gm": 0.9953608131009586,
+     "geneval_am": 0.9954036185131135,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    {
+     "policy": "imagecode",
+     "label": "+ GRPO IPR",
+     "img": "qual/geneval2-0193-imagecode.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0193-imagecode.jpg",
+     "status": "ok",
+     "geneval_gm": 0.9999998837086514,
+     "geneval_am": 0.9999998837086727,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    }
+   ]
+  },
+  {
+   "case_id": "geneval2-0055-00",
+   "benchmark": "geneval2",
+   "prompt": "a stone mushroom and a giraffe",
+   "cells": [
+    {
+     "policy": "qwen-pretrained",
+     "label": "Base (Qwen3.8-27B)",
+     "img": "qual/geneval2-0055-qwen-pretrained.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0055-qwen-pretrained.jpg",
+     "status": "ok",
+     "geneval_gm": 0.5555512319415727,
+     "geneval_am": 0.7881598301294175,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    {
+     "policy": "sft-r64-nococo-2ep",
+     "label": "+ SFT",
+     "img": "qual/geneval2-0055-sft-r64-nococo-2ep.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0055-sft-r64-nococo-2ep.jpg",
+     "status": "ok",
+     "geneval_gm": 0.9507970722834777,
+     "geneval_am": 0.9553912925326946,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    {
+     "policy": "image",
+     "label": "+ GRPO IR",
+     "img": "qual/geneval2-0055-image.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0055-image.jpg",
+     "status": "ok",
+     "geneval_gm": 0.7095063868146151,
+     "geneval_am": 0.775968109954042,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    {
+     "policy": "code",
+     "label": "+ GRPO PR",
+     "img": "qual/geneval2-0055-code.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0055-code.jpg",
+     "status": "ok",
+     "geneval_gm": 0.9982710191629341,
+     "geneval_am": 0.9982769226344308,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    {
+     "policy": "combined",
+     "label": "+ GRPO avgR",
+     "img": "qual/geneval2-0055-combined.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0055-combined.jpg",
+     "status": "ok",
+     "geneval_gm": 0.9938858434586635,
+     "geneval_am": 0.9939547883459635,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    {
+     "policy": "imagecode",
+     "label": "+ GRPO IPR",
+     "img": "qual/geneval2-0055-imagecode.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0055-imagecode.jpg",
+     "status": "ok",
+     "geneval_gm": 0.994067525203657,
+     "geneval_am": 0.9941374959572421,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    }
+   ]
+  },
+  {
+   "case_id": "geneval2-0020-00",
+   "benchmark": "geneval2",
+   "prompt": "seven blue umbrellas",
+   "cells": [
+    {
+     "policy": "qwen-pretrained",
+     "label": "Base (Qwen3.8-27B)",
+     "img": "qual/geneval2-0020-qwen-pretrained.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0020-qwen-pretrained.jpg",
+     "status": "ok",
+     "geneval_gm": 0.2046741259238313,
+     "geneval_am": 0.6695129890447513,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    {
+     "policy": "sft-r64-nococo-2ep",
+     "label": "+ SFT",
+     "img": "qual/geneval2-0020-sft-r64-nococo-2ep.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0020-sft-r64-nococo-2ep.jpg",
+     "status": "ok",
+     "geneval_gm": 0.9986387655199181,
+     "geneval_am": 0.9986406175822568,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    {
+     "policy": "image",
+     "label": "+ GRPO IR",
+     "img": "qual/geneval2-0020-image.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0020-image.jpg",
+     "status": "ok",
+     "geneval_gm": 0.6845169512774751,
+     "geneval_am": 0.7735798715617656,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    {
+     "policy": "code",
+     "label": "+ GRPO PR",
+     "img": "qual/geneval2-0020-code.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0020-code.jpg",
+     "status": "ok",
+     "geneval_gm": 0.9921636529586892,
+     "geneval_am": 0.9922249016529819,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    {
+     "policy": "combined",
+     "label": "+ GRPO avgR",
+     "img": "qual/geneval2-0020-combined.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0020-combined.jpg",
+     "status": "ok",
+     "geneval_gm": 0.39096809132943056,
+     "geneval_am": 0.6865872747578973,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    {
+     "policy": "imagecode",
+     "label": "+ GRPO IPR",
+     "img": "qual/geneval2-0020-imagecode.jpg",
+     "source": "docs/figures/t2i_qual_rewards/geneval2-0020-imagecode.jpg",
+     "status": "ok",
+     "geneval_gm": 0.9999317993170123,
+     "geneval_am": 0.9999318039711819,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    }
+   ]
+  },
+  {
+   "case_id": "prism-long_text-0051-00",
+   "benchmark": "prism",
+   "prompt": "Sleek skyscrapers soar into the clear blue sky, their mirrored facades gleaming with reflections of sunlight and the surrounding cityscape. Each building is adorned with lush, cascading green canopies that spill over balconies and terraces, creating a striking blend of urban architecture and natural beauty. These vertical forests stand as living embodiments of sustainable design, where mirrored glass panels and dense foliage intertwine in a seamless, fractal-like pattern. The buildings rise majestically against a backdrop of a sprawling city, hinting at a future where nature and technology coexist harmoniously. Below, a dense expanse of trees and winding pathways connect the structures, while the distant skyline reveals a mix of traditional and modern architecture, suggesting a vibrant metropolis in transition. The overall composition conveys a sense of hope and serenity, showcasing the infinite possibilities of integrating greenery into urban environments and reimagining the relationship between humanity and the natural world.",
+   "cells": [
+    {
+     "policy": "qwen-pretrained",
+     "label": "Base (Qwen3.8-27B)",
+     "img": "qual/prism-long_text-0051-qwen-pretrained.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-long_text-0051-qwen-pretrained.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 6,
+     "prism_aesthetic": 3
+    },
+    {
+     "policy": "sft-r64-nococo-2ep",
+     "label": "+ SFT",
+     "img": "qual/prism-long_text-0051-sft-r64-nococo-2ep.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-long_text-0051-sft-r64-nococo-2ep.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 6,
+     "prism_aesthetic": 4
+    },
+    {
+     "policy": "image",
+     "label": "+ GRPO IR",
+     "img": "qual/prism-long_text-0051-image.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-long_text-0051-image.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 6,
+     "prism_aesthetic": 4
+    },
+    {
+     "policy": "code",
+     "label": "+ GRPO PR",
+     "img": "qual/prism-long_text-0051-code.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-long_text-0051-code.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 6,
+     "prism_aesthetic": 4
+    },
+    {
+     "policy": "combined",
+     "label": "+ GRPO avgR",
+     "img": "qual/prism-long_text-0051-combined.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-long_text-0051-combined.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 6,
+     "prism_aesthetic": 4
+    },
+    {
+     "policy": "imagecode",
+     "label": "+ GRPO IPR",
+     "img": "qual/prism-long_text-0051-imagecode.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-long_text-0051-imagecode.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 7,
+     "prism_aesthetic": 5
+    }
+   ]
+  },
+  {
+   "case_id": "prism-entity-0011-00",
+   "benchmark": "prism",
+   "prompt": "A soft and cuddly JellyCat Bashful Blush Bunny in medium size, featuring a blush pink color and a gentle expression.",
+   "cells": [
+    {
+     "policy": "qwen-pretrained",
+     "label": "Base (Qwen3.8-27B)",
+     "img": "qual/prism-entity-0011-qwen-pretrained.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-entity-0011-qwen-pretrained.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 4,
+     "prism_aesthetic": 2
+    },
+    {
+     "policy": "sft-r64-nococo-2ep",
+     "label": "+ SFT",
+     "img": "qual/prism-entity-0011-sft-r64-nococo-2ep.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-entity-0011-sft-r64-nococo-2ep.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 4,
+     "prism_aesthetic": 5
+    },
+    {
+     "policy": "image",
+     "label": "+ GRPO IR",
+     "img": "qual/prism-entity-0011-image.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-entity-0011-image.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 4,
+     "prism_aesthetic": 5
+    },
+    {
+     "policy": "code",
+     "label": "+ GRPO PR",
+     "img": "qual/prism-entity-0011-code.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-entity-0011-code.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 4,
+     "prism_aesthetic": 7
+    },
+    {
+     "policy": "combined",
+     "label": "+ GRPO avgR",
+     "img": "qual/prism-entity-0011-combined.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-entity-0011-combined.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 4,
+     "prism_aesthetic": 2
+    },
+    {
+     "policy": "imagecode",
+     "label": "+ GRPO IPR",
+     "img": "qual/prism-entity-0011-imagecode.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-entity-0011-imagecode.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 5,
+     "prism_aesthetic": 7
+    }
+   ]
+  },
+  {
+   "case_id": "prism-long_text-0084-00",
+   "benchmark": "prism",
+   "prompt": "Meticulously detailed diagram from a vintage automotive repair manual, showing the exploded view of a V8 engine. The background is a pale, off-white grid paper, slightly yellowed with age. The title at the top of the page, \"Ford Flathead V8 - 1949 Model - Assembly Guide\", is printed in a strong, mechanical, sans-serif font. The main illustration is a clean, black-and-white line drawing of the engine components, each with a leader line pointing to a number. To the right, a legend box titled \"Component List\" matches the numbers to part names. For example, \"1. Cylinder Head\", \"2. Piston Assembly\", \"3. Crankshaft\". Below the main diagram, a smaller box labeled \"TORQUE SPECIFICATIONS\" contains a two-column table. The left column lists the part, such as \"Head Bolts\", and the right column lists the value, \"65-70 ft-lbs\". In the bottom right corner of the page, in very small print, it reads \"Manual P/N 49-F-ENG-01, Copyright 1948, Dearborn Motor Company\".",
+   "cells": [
+    {
+     "policy": "qwen-pretrained",
+     "label": "Base (Qwen3.8-27B)",
+     "img": "qual/prism-long_text-0084-qwen-pretrained.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-long_text-0084-qwen-pretrained.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 5,
+     "prism_aesthetic": 2
+    },
+    {
+     "policy": "sft-r64-nococo-2ep",
+     "label": "+ SFT",
+     "img": "qual/prism-long_text-0084-sft-r64-nococo-2ep.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-long_text-0084-sft-r64-nococo-2ep.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 6,
+     "prism_aesthetic": 2
+    },
+    {
+     "policy": "image",
+     "label": "+ GRPO IR",
+     "img": "qual/prism-long_text-0084-image.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-long_text-0084-image.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 10,
+     "prism_aesthetic": 2
+    },
+    {
+     "policy": "code",
+     "label": "+ GRPO PR",
+     "img": "qual/prism-long_text-0084-code.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-long_text-0084-code.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 8,
+     "prism_aesthetic": 5
+    },
+    {
+     "policy": "combined",
+     "label": "+ GRPO avgR",
+     "img": "qual/prism-long_text-0084-combined.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-long_text-0084-combined.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 5,
+     "prism_aesthetic": 3
+    },
+    {
+     "policy": "imagecode",
+     "label": "+ GRPO IPR",
+     "img": "qual/prism-long_text-0084-imagecode.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-long_text-0084-imagecode.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 9,
+     "prism_aesthetic": 2
+    }
+   ]
+  },
+  {
+   "case_id": "prism-affection-0077-00",
+   "benchmark": "prism",
+   "prompt": "Under the ethereal glow of the aurora borealis, a solitary figure stands before an illuminated ice igloo, embodying a profound sense of wonder and introspection amidst the serene, otherworldly beauty of the Arctic night.",
+   "cells": [
+    {
+     "policy": "qwen-pretrained",
+     "label": "Base (Qwen3.8-27B)",
+     "img": "qual/prism-affection-0077-qwen-pretrained.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-affection-0077-qwen-pretrained.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 6,
+     "prism_aesthetic": 2
+    },
+    {
+     "policy": "sft-r64-nococo-2ep",
+     "label": "+ SFT",
+     "img": "qual/prism-affection-0077-sft-r64-nococo-2ep.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-affection-0077-sft-r64-nococo-2ep.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 8,
+     "prism_aesthetic": 2
+    },
+    {
+     "policy": "image",
+     "label": "+ GRPO IR",
+     "img": "qual/prism-affection-0077-image.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-affection-0077-image.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 6,
+     "prism_aesthetic": 4
+    },
+    {
+     "policy": "code",
+     "label": "+ GRPO PR",
+     "img": "qual/prism-affection-0077-code.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-affection-0077-code.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 6,
+     "prism_aesthetic": 5
+    },
+    {
+     "policy": "combined",
+     "label": "+ GRPO avgR",
+     "img": "qual/prism-affection-0077-combined.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-affection-0077-combined.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 6,
+     "prism_aesthetic": 4
+    },
+    {
+     "policy": "imagecode",
+     "label": "+ GRPO IPR",
+     "img": "qual/prism-affection-0077-imagecode.jpg",
+     "source": "docs/figures/t2i_qual_rewards/prism-affection-0077-imagecode.jpg",
+     "status": "ok",
+     "geneval_gm": null,
+     "geneval_am": null,
+     "prism_alignment": 6,
+     "prism_aesthetic": 4
+    }
+   ]
+  }
+ ]
+}

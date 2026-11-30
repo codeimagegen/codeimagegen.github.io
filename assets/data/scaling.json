@@ -1,0 +1,125 @@
+{
+ "source": "Decoded from the vector paths of paper/arxiv/figures/images/scaling-side.pdf (shaded-area polygons: lower edge = solid \"all programs\" line, upper edge = dashed \"rendered only\" line; y axis calibrated on the 0 and 80 gridlines). The script that made this PDF is not in the repo (docs/figures/scaling-side.pdf and results/share-20261117/scaling-20261117/ are older versions, base-only ladder). Values are exact to about +-0.02.",
+ "metric": "GenEval2 AM (0-100), 800 prompts, one program per prompt. all_programs: failed render = 0. rendered_only: mean over prompts that rendered.",
+ "sizes": [
+  "0.8B",
+  "2B",
+  "4B",
+  "9B",
+  "27B"
+ ],
+ "models": [
+  "Qwen3.5-0.8B",
+  "Qwen3.5-2B",
+  "Qwen3.5-4B",
+  "Qwen3.5-9B",
+  "Qwen3.8-27B"
+ ],
+ "data": {
+  "base": {
+   "all_programs": [
+    0.4,
+    1.3,
+    6.9,
+    6.2,
+    60.2
+   ],
+   "rendered_only": [
+    10.7,
+    10.4,
+    21.7,
+    24.4,
+    68.3
+   ]
+  },
+  "sft": {
+   "all_programs": [
+    22.2,
+    33.2,
+    55.3,
+    57.5,
+    73.4
+   ],
+   "rendered_only": [
+    29.3,
+    39.6,
+    60.4,
+    61.9,
+    74.6
+   ]
+  },
+  "grpo_ipr": {
+   "all_programs": [
+    26.9,
+    50.7,
+    67.3,
+    69.7,
+    77.4
+   ],
+   "rendered_only": [
+    28.6,
+    53.3,
+    70.0,
+    71.7,
+    78.7
+   ]
+  }
+ },
+ "paper_table": "paper/arxiv/supp/scaling.tex tab:supp-scaling gives the same all_programs values (1 decimal); tab:supp-scaling-valid gives rendered AM for 9B (24.4/61.9/71.7) and 27B (68.4/74.6/78.7).",
+ "cross_check_docs_supplementary_scaling_json": {
+  "0.8B base": {
+   "am": 0.39,
+   "am_rendered": 9.63,
+   "valid": 4.0,
+   "gm": 0.02
+  },
+  "2B base": {
+   "am": 1.51,
+   "am_rendered": 10.53,
+   "valid": 14.375,
+   "gm": 0.23
+  },
+  "4B base": {
+   "am": 6.12,
+   "am_rendered": 20.05,
+   "valid": 30.5,
+   "gm": 0.96
+  },
+  "9B base": {
+   "am": 6.23,
+   "am_rendered": 24.43,
+   "valid": 25.5,
+   "gm": 1.17
+  },
+  "9B SFT": {
+   "am": 57.52,
+   "am_rendered": 61.93,
+   "valid": 92.875,
+   "gm": 26.41
+  },
+  "9B GRPO IPR": {
+   "am": 69.7,
+   "am_rendered": 71.67,
+   "valid": 97.25,
+   "gm": 38.37
+  },
+  "27B base": {
+   "am": 60.2,
+   "am_rendered": 68.41,
+   "valid": 88.0,
+   "gm": 31.46
+  },
+  "27B SFT": {
+   "am": 73.44,
+   "am_rendered": 74.56,
+   "valid": 98.5,
+   "gm": 43.91
+  },
+  "27B GRPO IPR": {
+   "am": 77.44,
+   "am_rendered": 78.72,
+   "valid": 98.375,
+   "gm": 49.45
+  }
+ }
+}

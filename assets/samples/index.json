@@ -1,0 +1,818 @@
+{
+ "cases": [
+  {
+   "case_id": "geneval2-0375-00",
+   "benchmark": "geneval2",
+   "prompt": "five yellow zebras and two yellow dogs"
+  },
+  {
+   "case_id": "geneval2-0193-00",
+   "benchmark": "geneval2",
+   "prompt": "a pig to the left of five flamingos"
+  },
+  {
+   "case_id": "geneval2-0055-00",
+   "benchmark": "geneval2",
+   "prompt": "a stone mushroom and a giraffe"
+  },
+  {
+   "case_id": "geneval2-0020-00",
+   "benchmark": "geneval2",
+   "prompt": "seven blue umbrellas"
+  },
+  {
+   "case_id": "prism-long_text-0051-00",
+   "benchmark": "prism",
+   "prompt": "Sleek skyscrapers soar into the clear blue sky, their mirrored facades gleaming with reflections of sunlight and the surrounding cityscape. Each building is adorned with lush, cascading green canopies that spill over balconies and terraces, creating a striking blend of urban architecture and natural beauty. These vertical forests stand as living embodiments of sustainable design, where mirrored glass panels and dense foliage intertwine in a seamless, fractal-like pattern. The buildings rise majestically against a backdrop of a sprawling city, hinting at a future where nature and technology coexist harmoniously. Below, a dense expanse of trees and winding pathways connect the structures, while the distant skyline reveals a mix of traditional and modern architecture, suggesting a vibrant metropolis in transition. The overall composition conveys a sense of hope and serenity, showcasing the infinite possibilities of integrating greenery into urban environments and reimagining the relationship between humanity and the natural world."
+  },
+  {
+   "case_id": "prism-entity-0011-00",
+   "benchmark": "prism",
+   "prompt": "A soft and cuddly JellyCat Bashful Blush Bunny in medium size, featuring a blush pink color and a gentle expression."
+  },
+  {
+   "case_id": "prism-long_text-0084-00",
+   "benchmark": "prism",
+   "prompt": "Meticulously detailed diagram from a vintage automotive repair manual, showing the exploded view of a V8 engine. The background is a pale, off-white grid paper, slightly yellowed with age. The title at the top of the page, \"Ford Flathead V8 - 1949 Model - Assembly Guide\", is printed in a strong, mechanical, sans-serif font. The main illustration is a clean, black-and-white line drawing of the engine components, each with a leader line pointing to a number. To the right, a legend box titled \"Component List\" matches the numbers to part names. For example, \"1. Cylinder Head\", \"2. Piston Assembly\", \"3. Crankshaft\". Below the main diagram, a smaller box labeled \"TORQUE SPECIFICATIONS\" contains a two-column table. The left column lists the part, such as \"Head Bolts\", and the right column lists the value, \"65-70 ft-lbs\". In the bottom right corner of the page, in very small print, it reads \"Manual P/N 49-F-ENG-01, Copyright 1948, Dearborn Motor Company\"."
+  },
+  {
+   "case_id": "prism-affection-0077-00",
+   "benchmark": "prism",
+   "prompt": "Under the ethereal glow of the aurora borealis, a solitary figure stands before an illuminated ice igloo, embodying a profound sense of wonder and introspection amidst the serene, otherworldly beauty of the Arctic night."
+  }
+ ],
+ "models": {
+  "GPT-Image-2.5": {
+   "slug": "gpt-image-2.5",
+   "arm": "results/t2i-gptimage25-20261116/arms/gpt-image-2.5-flare-medium",
+   "how_verified": "Per-case scores/ reproduce the table: GenEval2 GM 84.77 AM 95.45 rounding to 95.4 (800/800 = 100.0%), PRISM align 8.881 aesth 8.476 (658/700 = 94.0%).",
+   "items": {
+    "geneval2-0375-00": {
+     "img": "samples/gpt-image-2.5/geneval2-0375-00.webp",
+     "js": null,
+     "status": "ok"
+    },
+    "geneval2-0193-00": {
+     "img": "samples/gpt-image-2.5/geneval2-0193-00.webp",
+     "js": null,
+     "status": "ok"
+    },
+    "geneval2-0055-00": {
+     "img": "samples/gpt-image-2.5/geneval2-0055-00.webp",
+     "js": null,
+     "status": "ok"
+    },
+    "geneval2-0020-00": {
+     "img": "samples/gpt-image-2.5/geneval2-0020-00.webp",
+     "js": null,
+     "status": "ok"
+    },
+    "prism-long_text-0051-00": {
+     "img": "samples/gpt-image-2.5/prism-long_text-0051-00.webp",
+     "js": null,
+     "status": "ok"
+    },
+    "prism-entity-0011-00": {
+     "img": "samples/gpt-image-2.5/prism-entity-0011-00.webp",
+     "js": null,
+     "status": "ok"
+    },
+    "prism-long_text-0084-00": {
+     "img": "samples/gpt-image-2.5/prism-long_text-0084-00.webp",
+     "js": null,
+     "status": "ok"
+    },
+    "prism-affection-0077-00": {
+     "img": "samples/gpt-image-2.5/prism-affection-0077-00.webp",
+     "js": null,
+     "status": "ok"
+    }
+   }
+  },
+  "Qwen-Image-2.1": {
+   "slug": "qwen-image-2.1",
+   "arm": "results/t2i-qwenimage-20261115/arms/qwen-image-2.1",
+   "how_verified": "Per-case scores/ reproduce the table: GenEval2 GM 14.24 AM 60.74, PRISM align 7.813 aesth 8.089 (the -turbo arm gives 10.34 / 7.60, not the table).",
+   "items": {
+    "geneval2-0375-00": {
+     "img": "samples/qwen-image-2.1/geneval2-0375-00.webp",
+     "js": null,
+     "status": "ok"
+    },
+    "geneval2-0193-00": {
+     "img": "samples/qwen-image-2.1/geneval2-0193-00.webp",
+     "js": null,
+     "status": "ok"
+    },
+    "geneval2-0055-00": {
+     "img": "samples/qwen-image-2.1/geneval2-0055-00.webp",
+     "js": null,
+     "status": "ok"
+    },
+    "geneval2-0020-00": {
+     "img": "samples/qwen-image-2.1/geneval2-0020-00.webp",
+     "js": null,
+     "status": "ok"
+    },
+    "prism-long_text-0051-00": {
+     "img": "samples/qwen-image-2.1/prism-long_text-0051-00.webp",
+     "js": null,
+     "status": "ok"
+    },
+    "prism-entity-0011-00": {
+     "img": "samples/qwen-image-2.1/prism-entity-0011-00.webp",
+     "js": null,
+     "status": "ok"
+    },
+    "prism-long_text-0084-00": {
+     "img": "samples/qwen-image-2.1/prism-long_text-0084-00.webp",
+     "js": null,
+     "status": "ok"
+    },
+    "prism-affection-0077-00": {
+     "img": "samples/qwen-image-2.1/prism-affection-0077-00.webp",
+     "js": null,
+     "status": "ok"
+    }
+   }
+  },
+  "Claude Haiku 5.5": {
+   "slug": "claude-haiku-5.5",
+   "arm": "results/t2i-frontier-20261115/arms/claude-haiku-5.5-net",
+   "how_verified": "Per-case scores/ reproduce the table: GenEval2 GM 48.26 AM 76.93 (793/800 = 99.1%), PRISM align 5.739 aesth 4.020; the no-net arm has identical scores and identical images for these 8 cases.",
+   "items": {
+    "geneval2-0375-00": {
+     "img": "samples/claude-haiku-5.5/geneval2-0375-00.webp",
+     "js": "samples/claude-haiku-5.5/geneval2-0375-00.js",
+     "status": "ok"
+    },
+    "geneval2-0193-00": {
+     "img": "samples/claude-haiku-5.5/geneval2-0193-00.webp",
+     "js": "samples/claude-haiku-5.5/geneval2-0193-00.js",
+     "status": "ok"
+    },
+    "geneval2-0055-00": {
+     "img": "samples/claude-haiku-5.5/geneval2-0055-00.webp",
+     "js": "samples/claude-haiku-5.5/geneval2-0055-00.js",
+     "status": "ok"
+    },
+    "geneval2-0020-00": {
+     "img": "samples/claude-haiku-5.5/geneval2-0020-00.webp",
+     "js": "samples/claude-haiku-5.5/geneval2-0020-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0051-00": {
+     "img": "samples/claude-haiku-5.5/prism-long_text-0051-00.webp",
+     "js": "samples/claude-haiku-5.5/prism-long_text-0051-00.js",
+     "status": "ok"
+    },
+    "prism-entity-0011-00": {
+     "img": "samples/claude-haiku-5.5/prism-entity-0011-00.webp",
+     "js": "samples/claude-haiku-5.5/prism-entity-0011-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0084-00": {
+     "img": "samples/claude-haiku-5.5/prism-long_text-0084-00.webp",
+     "js": "samples/claude-haiku-5.5/prism-long_text-0084-00.js",
+     "status": "ok"
+    },
+    "prism-affection-0077-00": {
+     "img": "samples/claude-haiku-5.5/prism-affection-0077-00.webp",
+     "js": "samples/claude-haiku-5.5/prism-affection-0077-00.js",
+     "status": "ok"
+    }
+   }
+  },
+  "GPT-6 Luna": {
+   "slug": "gpt-6-luna",
+   "arm": "results/t2i-teachers-bench-20261103/arms/gpt-6-luna",
+   "how_verified": "Per-case scores/ reproduce the table: GenEval2 GM 51.96 AM 79.78 (793/800 = 99.1%), PRISM align 6.230 aesth 4.637 (685/700 = 97.9%).",
+   "items": {
+    "geneval2-0375-00": {
+     "img": "samples/gpt-6-luna/geneval2-0375-00.webp",
+     "js": "samples/gpt-6-luna/geneval2-0375-00.js",
+     "status": "ok"
+    },
+    "geneval2-0193-00": {
+     "img": "samples/gpt-6-luna/geneval2-0193-00.webp",
+     "js": "samples/gpt-6-luna/geneval2-0193-00.js",
+     "status": "ok"
+    },
+    "geneval2-0055-00": {
+     "img": "samples/gpt-6-luna/geneval2-0055-00.webp",
+     "js": "samples/gpt-6-luna/geneval2-0055-00.js",
+     "status": "ok"
+    },
+    "geneval2-0020-00": {
+     "img": "samples/gpt-6-luna/geneval2-0020-00.webp",
+     "js": "samples/gpt-6-luna/geneval2-0020-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0051-00": {
+     "img": "samples/gpt-6-luna/prism-long_text-0051-00.webp",
+     "js": "samples/gpt-6-luna/prism-long_text-0051-00.js",
+     "status": "ok"
+    },
+    "prism-entity-0011-00": {
+     "img": "samples/gpt-6-luna/prism-entity-0011-00.webp",
+     "js": "samples/gpt-6-luna/prism-entity-0011-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0084-00": {
+     "img": "samples/gpt-6-luna/prism-long_text-0084-00.webp",
+     "js": "samples/gpt-6-luna/prism-long_text-0084-00.js",
+     "status": "ok"
+    },
+    "prism-affection-0077-00": {
+     "img": "samples/gpt-6-luna/prism-affection-0077-00.webp",
+     "js": "samples/gpt-6-luna/prism-affection-0077-00.js",
+     "status": "ok"
+    }
+   }
+  },
+  "Gemini 3.8 Flash": {
+   "slug": "gemini-3.8-flash",
+   "arm": "results/t2i-frontier-20261115/arms/gemini-3.8-flash-net",
+   "how_verified": "Per-case scores/ reproduce the table: GenEval2 GM 39.24 AM 68.00 (750/800 = 93.8%), PRISM align 6.283 aesth 4.736 (666/700 = 95.1%); -net-badimages gives PRISM 6.06 and the no-net arm GM 29.4, so neither is the table arm.",
+   "items": {
+    "geneval2-0375-00": {
+     "img": "samples/gemini-3.8-flash/geneval2-0375-00.webp",
+     "js": "samples/gemini-3.8-flash/geneval2-0375-00.js",
+     "status": "ok"
+    },
+    "geneval2-0193-00": {
+     "img": "samples/gemini-3.8-flash/geneval2-0193-00.webp",
+     "js": "samples/gemini-3.8-flash/geneval2-0193-00.js",
+     "status": "ok"
+    },
+    "geneval2-0055-00": {
+     "img": "samples/gemini-3.8-flash/geneval2-0055-00.webp",
+     "js": "samples/gemini-3.8-flash/geneval2-0055-00.js",
+     "status": "ok"
+    },
+    "geneval2-0020-00": {
+     "img": "samples/gemini-3.8-flash/geneval2-0020-00.webp",
+     "js": "samples/gemini-3.8-flash/geneval2-0020-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0051-00": {
+     "img": "samples/gemini-3.8-flash/prism-long_text-0051-00.webp",
+     "js": "samples/gemini-3.8-flash/prism-long_text-0051-00.js",
+     "status": "ok"
+    },
+    "prism-entity-0011-00": {
+     "img": null,
+     "js": "samples/gemini-3.8-flash/prism-entity-0011-00.js",
+     "status": "failed",
+     "note": "row status code_error; no image; error: render() threw: TypeError: c.beginPath is not a function\n    at drawBodyPath (<anonymous>:201:7)\n    at pointsFromCurves; finish_reason stop, 11904 completion tokens"
+    },
+    "prism-long_text-0084-00": {
+     "img": "samples/gemini-3.8-flash/prism-long_text-0084-00.webp",
+     "js": "samples/gemini-3.8-flash/prism-long_text-0084-00.js",
+     "status": "ok"
+    },
+    "prism-affection-0077-00": {
+     "img": "samples/gemini-3.8-flash/prism-affection-0077-00.webp",
+     "js": "samples/gemini-3.8-flash/prism-affection-0077-00.js",
+     "status": "ok"
+    }
+   }
+  },
+  "Muse Glimmer 30B": {
+   "slug": "muse-glimmer-30b",
+   "arm": "results/t2i-frontier-20261115/arms/muse-glimmer-30b-net",
+   "how_verified": "Per-case scores/ reproduce the table: GenEval2 GM 13.71 AM 45.54 (783/800 = 97.9%), PRISM align 4.011 aesth 2.474 (661/700 = 94.4%); this is the only arm with images.",
+   "items": {
+    "geneval2-0375-00": {
+     "img": "samples/muse-glimmer-30b/geneval2-0375-00.webp",
+     "js": "samples/muse-glimmer-30b/geneval2-0375-00.js",
+     "status": "ok"
+    },
+    "geneval2-0193-00": {
+     "img": "samples/muse-glimmer-30b/geneval2-0193-00.webp",
+     "js": "samples/muse-glimmer-30b/geneval2-0193-00.js",
+     "status": "ok"
+    },
+    "geneval2-0055-00": {
+     "img": "samples/muse-glimmer-30b/geneval2-0055-00.webp",
+     "js": "samples/muse-glimmer-30b/geneval2-0055-00.js",
+     "status": "ok"
+    },
+    "geneval2-0020-00": {
+     "img": "samples/muse-glimmer-30b/geneval2-0020-00.webp",
+     "js": "samples/muse-glimmer-30b/geneval2-0020-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0051-00": {
+     "img": "samples/muse-glimmer-30b/prism-long_text-0051-00.webp",
+     "js": "samples/muse-glimmer-30b/prism-long_text-0051-00.js",
+     "status": "ok"
+    },
+    "prism-entity-0011-00": {
+     "img": "samples/muse-glimmer-30b/prism-entity-0011-00.webp",
+     "js": "samples/muse-glimmer-30b/prism-entity-0011-00.js",
+     "status": "ok",
+     "note": "row status is blank, but the image is a visible bunny (blank-gate false positive); it has a PRISM score and counts as valid in the table (661/700)"
+    },
+    "prism-long_text-0084-00": {
+     "img": "samples/muse-glimmer-30b/prism-long_text-0084-00.webp",
+     "js": "samples/muse-glimmer-30b/prism-long_text-0084-00.js",
+     "status": "ok"
+    },
+    "prism-affection-0077-00": {
+     "img": "samples/muse-glimmer-30b/prism-affection-0077-00.webp",
+     "js": "samples/muse-glimmer-30b/prism-affection-0077-00.js",
+     "status": "ok"
+    }
+   }
+  },
+  "GLM-5.3-Flash": {
+   "slug": "glm-5.3-flash",
+   "arm": "results/t2i-frontier-20261115/arms/glm-5.3-flash-net",
+   "how_verified": "Per-case scores/ reproduce the table: GenEval2 GM 17.91 AM 33.43 (384/800 = 48.0%), PRISM align 2.811 aesth 2.129 (350/700 = 50.0%); this is the only arm with images.",
+   "items": {
+    "geneval2-0375-00": {
+     "img": "samples/glm-5.3-flash/geneval2-0375-00.webp",
+     "js": "samples/glm-5.3-flash/geneval2-0375-00.js",
+     "status": "ok"
+    },
+    "geneval2-0193-00": {
+     "img": "samples/glm-5.3-flash/geneval2-0193-00.webp",
+     "js": "samples/glm-5.3-flash/geneval2-0193-00.js",
+     "status": "ok"
+    },
+    "geneval2-0055-00": {
+     "img": null,
+     "js": "samples/glm-5.3-flash/geneval2-0055-00.js",
+     "status": "failed",
+     "note": "row status code_error; no image; error: render() threw: ReferenceError: render is not defined\n    at <anonymous>:6:19\n    at pptr:;CdpFrame.%3Canonymous%3E%20(f; finish_reason stop, 8436 completion tokens"
+    },
+    "geneval2-0020-00": {
+     "img": null,
+     "js": "samples/glm-5.3-flash/geneval2-0020-00.js",
+     "status": "failed",
+     "note": "row status code_error; no image; error: render() threw: ReferenceError: render is not defined\n    at <anonymous>:6:19\n    at pptr:;CdpFrame.%3Canonymous%3E%20(f; finish_reason stop, 1610 completion tokens"
+    },
+    "prism-long_text-0051-00": {
+     "img": null,
+     "js": "samples/glm-5.3-flash/prism-long_text-0051-00.js",
+     "status": "failed",
+     "note": "row status code_error; no image; error: render() threw: ReferenceError: render is not defined\n    at <anonymous>:6:19\n    at pptr:;CdpFrame.%3Canonymous%3E%20(f; finish_reason stop, 1912 completion tokens"
+    },
+    "prism-entity-0011-00": {
+     "img": "samples/glm-5.3-flash/prism-entity-0011-00.webp",
+     "js": "samples/glm-5.3-flash/prism-entity-0011-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0084-00": {
+     "img": null,
+     "js": "samples/glm-5.3-flash/prism-long_text-0084-00.js",
+     "status": "failed",
+     "note": "row status code_error; no image; error: render() threw: ReferenceError: render is not defined\n    at <anonymous>:6:19\n    at pptr:;CdpFrame.%3Canonymous%3E%20(f; finish_reason stop, 3529 completion tokens"
+    },
+    "prism-affection-0077-00": {
+     "img": "samples/glm-5.3-flash/prism-affection-0077-00.webp",
+     "js": "samples/glm-5.3-flash/prism-affection-0077-00.js",
+     "status": "ok"
+    }
+   }
+  },
+  "GPT-6 Astra": {
+   "slug": "gpt-6-astra",
+   "arm": "results/t2i-astra-full-20261029/arms/gpt-6-astra",
+   "how_verified": "GenEval2 matches the table through gpt-6-astra-libs/merge_scores.py (libs rule: GM 74.05 AM 89.70, 783/800 = 97.9%), which takes these 4 GenEval2 cases unchanged from gpt-6-astra; none of the 8 cases is re-rendered in -three or -libs. PRISM 7.13 / 5.89 (93.6%) was NOT reproduced exactly: gpt-6-astra gives 7.16 / 5.92 (663 scored), or 7.14 / 5.90 with blanks as failures (660).",
+   "items": {
+    "geneval2-0375-00": {
+     "img": "samples/gpt-6-astra/geneval2-0375-00.webp",
+     "js": "samples/gpt-6-astra/geneval2-0375-00.js",
+     "status": "ok"
+    },
+    "geneval2-0193-00": {
+     "img": "samples/gpt-6-astra/geneval2-0193-00.webp",
+     "js": "samples/gpt-6-astra/geneval2-0193-00.js",
+     "status": "ok"
+    },
+    "geneval2-0055-00": {
+     "img": "samples/gpt-6-astra/geneval2-0055-00.webp",
+     "js": "samples/gpt-6-astra/geneval2-0055-00.js",
+     "status": "ok"
+    },
+    "geneval2-0020-00": {
+     "img": "samples/gpt-6-astra/geneval2-0020-00.webp",
+     "js": "samples/gpt-6-astra/geneval2-0020-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0051-00": {
+     "img": "samples/gpt-6-astra/prism-long_text-0051-00.webp",
+     "js": "samples/gpt-6-astra/prism-long_text-0051-00.js",
+     "status": "ok"
+    },
+    "prism-entity-0011-00": {
+     "img": "samples/gpt-6-astra/prism-entity-0011-00.webp",
+     "js": "samples/gpt-6-astra/prism-entity-0011-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0084-00": {
+     "img": "samples/gpt-6-astra/prism-long_text-0084-00.webp",
+     "js": "samples/gpt-6-astra/prism-long_text-0084-00.js",
+     "status": "ok"
+    },
+    "prism-affection-0077-00": {
+     "img": "samples/gpt-6-astra/prism-affection-0077-00.webp",
+     "js": "samples/gpt-6-astra/prism-affection-0077-00.js",
+     "status": "ok"
+    }
+   }
+  },
+  "Gemini 4 Argon": {
+   "slug": "gemini-4-argon",
+   "arm": "results/t2i-frontier-20261115/arms/gemini-4-argon-net",
+   "how_verified": "Per-case scores/ reproduce the table: GenEval2 GM 57.98 AM 78.63 (741 scored, one flagged fetch -> 740/800 = 92.5%), PRISM align 7.211 aesth 5.796 (668/700 = 95.4%); the no-net arm gives GM 48.3.",
+   "items": {
+    "geneval2-0375-00": {
+     "img": "samples/gemini-4-argon/geneval2-0375-00.webp",
+     "js": "samples/gemini-4-argon/geneval2-0375-00.js",
+     "status": "ok"
+    },
+    "geneval2-0193-00": {
+     "img": "samples/gemini-4-argon/geneval2-0193-00.webp",
+     "js": "samples/gemini-4-argon/geneval2-0193-00.js",
+     "status": "ok"
+    },
+    "geneval2-0055-00": {
+     "img": "samples/gemini-4-argon/geneval2-0055-00.webp",
+     "js": "samples/gemini-4-argon/geneval2-0055-00.js",
+     "status": "ok"
+    },
+    "geneval2-0020-00": {
+     "img": "samples/gemini-4-argon/geneval2-0020-00.webp",
+     "js": "samples/gemini-4-argon/geneval2-0020-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0051-00": {
+     "img": "samples/gemini-4-argon/prism-long_text-0051-00.webp",
+     "js": "samples/gemini-4-argon/prism-long_text-0051-00.js",
+     "status": "ok"
+    },
+    "prism-entity-0011-00": {
+     "img": "samples/gemini-4-argon/prism-entity-0011-00.webp",
+     "js": "samples/gemini-4-argon/prism-entity-0011-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0084-00": {
+     "img": "samples/gemini-4-argon/prism-long_text-0084-00.webp",
+     "js": "samples/gemini-4-argon/prism-long_text-0084-00.js",
+     "status": "ok"
+    },
+    "prism-affection-0077-00": {
+     "img": "samples/gemini-4-argon/prism-affection-0077-00.webp",
+     "js": "samples/gemini-4-argon/prism-affection-0077-00.js",
+     "status": "ok"
+    }
+   }
+  },
+  "Kimi K3.1 Pro": {
+   "slug": "kimi-k3.1-pro",
+   "arm": "results/t2i-frontier-20261115/arms/kimi-k3.1-pro-net",
+   "how_verified": "Per-case scores/ reproduce the table: GenEval2 GM 70.39 AM 87.34 (779/800 = 97.4%), PRISM align 6.966 aesth 5.606; the no-net arm has identical scores and identical images for these 8 cases.",
+   "items": {
+    "geneval2-0375-00": {
+     "img": "samples/kimi-k3.1-pro/geneval2-0375-00.webp",
+     "js": "samples/kimi-k3.1-pro/geneval2-0375-00.js",
+     "status": "ok"
+    },
+    "geneval2-0193-00": {
+     "img": "samples/kimi-k3.1-pro/geneval2-0193-00.webp",
+     "js": "samples/kimi-k3.1-pro/geneval2-0193-00.js",
+     "status": "ok"
+    },
+    "geneval2-0055-00": {
+     "img": "samples/kimi-k3.1-pro/geneval2-0055-00.webp",
+     "js": "samples/kimi-k3.1-pro/geneval2-0055-00.js",
+     "status": "ok"
+    },
+    "geneval2-0020-00": {
+     "img": "samples/kimi-k3.1-pro/geneval2-0020-00.webp",
+     "js": "samples/kimi-k3.1-pro/geneval2-0020-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0051-00": {
+     "img": "samples/kimi-k3.1-pro/prism-long_text-0051-00.webp",
+     "js": "samples/kimi-k3.1-pro/prism-long_text-0051-00.js",
+     "status": "ok"
+    },
+    "prism-entity-0011-00": {
+     "img": "samples/kimi-k3.1-pro/prism-entity-0011-00.webp",
+     "js": "samples/kimi-k3.1-pro/prism-entity-0011-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0084-00": {
+     "img": null,
+     "js": "samples/kimi-k3.1-pro/prism-long_text-0084-00.js",
+     "status": "failed",
+     "note": "row status timeout; no image; error: Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if; finish_reason stop, 14514 completion tokens"
+    },
+    "prism-affection-0077-00": {
+     "img": "samples/kimi-k3.1-pro/prism-affection-0077-00.webp",
+     "js": "samples/kimi-k3.1-pro/prism-affection-0077-00.js",
+     "status": "ok"
+    }
+   }
+  },
+  "DeepSeek-V4.1-Flash": {
+   "slug": "deepseek-v4.1-flash",
+   "arm": "results/t2i-frontier-20261115/arms/deepseek-v4.1-flash-net",
+   "how_verified": "Per-case scores/ reproduce the table: GenEval2 GM 42.09 AM 57.32 (557/800 = 69.6%), PRISM align 4.394 aesth 3.417 (476/700 = 68.0%); this is the only arm with images.",
+   "items": {
+    "geneval2-0375-00": {
+     "img": "samples/deepseek-v4.1-flash/geneval2-0375-00.webp",
+     "js": "samples/deepseek-v4.1-flash/geneval2-0375-00.js",
+     "status": "ok"
+    },
+    "geneval2-0193-00": {
+     "img": "samples/deepseek-v4.1-flash/geneval2-0193-00.webp",
+     "js": "samples/deepseek-v4.1-flash/geneval2-0193-00.js",
+     "status": "ok"
+    },
+    "geneval2-0055-00": {
+     "img": null,
+     "js": "samples/deepseek-v4.1-flash/geneval2-0055-00.js",
+     "status": "failed",
+     "note": "row status code_error; no image; error: render() threw: ReferenceError: render is not defined\n    at <anonymous>:6:19\n    at pptr:;CdpFrame.%3Canonymous%3E%20(f; finish_reason stop, 21554 completion tokens"
+    },
+    "geneval2-0020-00": {
+     "img": null,
+     "js": "samples/deepseek-v4.1-flash/geneval2-0020-00.js",
+     "status": "failed",
+     "note": "row status code_error; no image; error: render() threw: ReferenceError: render is not defined\n    at <anonymous>:6:19\n    at pptr:;CdpFrame.%3Canonymous%3E%20(f; finish_reason length, 32000 completion tokens"
+    },
+    "prism-long_text-0051-00": {
+     "img": null,
+     "js": "samples/deepseek-v4.1-flash/prism-long_text-0051-00.js",
+     "status": "failed",
+     "note": "row status code_error; no image; error: render() threw: ReferenceError: render is not defined\n    at <anonymous>:6:19\n    at pptr:;CdpFrame.%3Canonymous%3E%20(f; finish_reason length, 32000 completion tokens; program file is empty"
+    },
+    "prism-entity-0011-00": {
+     "img": "samples/deepseek-v4.1-flash/prism-entity-0011-00.webp",
+     "js": "samples/deepseek-v4.1-flash/prism-entity-0011-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0084-00": {
+     "img": null,
+     "js": "samples/deepseek-v4.1-flash/prism-long_text-0084-00.js",
+     "status": "failed",
+     "note": "row status code_error; no image; error: render() threw: ReferenceError: render is not defined\n    at <anonymous>:6:19\n    at pptr:;CdpFrame.%3Canonymous%3E%20(f; finish_reason length, 32000 completion tokens; program file is empty"
+    },
+    "prism-affection-0077-00": {
+     "img": "samples/deepseek-v4.1-flash/prism-affection-0077-00.webp",
+     "js": "samples/deepseek-v4.1-flash/prism-affection-0077-00.js",
+     "status": "ok"
+    }
+   }
+  },
+  "GLM-5.3": {
+   "slug": "glm-5.3",
+   "arm": "results/t2i-frontier-20261115/arms/glm-5.3-net",
+   "how_verified": "Per-case scores/ reproduce the table: GenEval2 GM 41.14 AM 68.49 (729/800 = 91.1%), PRISM align 5.279 aesth 3.844 (647/700 = 92.4%); the no-net arm gives PRISM 5.267 / 3.834 (rounds to 5.27 / 3.83, not the table).",
+   "items": {
+    "geneval2-0375-00": {
+     "img": "samples/glm-5.3/geneval2-0375-00.webp",
+     "js": "samples/glm-5.3/geneval2-0375-00.js",
+     "status": "ok"
+    },
+    "geneval2-0193-00": {
+     "img": "samples/glm-5.3/geneval2-0193-00.webp",
+     "js": "samples/glm-5.3/geneval2-0193-00.js",
+     "status": "ok"
+    },
+    "geneval2-0055-00": {
+     "img": "samples/glm-5.3/geneval2-0055-00.webp",
+     "js": "samples/glm-5.3/geneval2-0055-00.js",
+     "status": "ok"
+    },
+    "geneval2-0020-00": {
+     "img": "samples/glm-5.3/geneval2-0020-00.webp",
+     "js": "samples/glm-5.3/geneval2-0020-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0051-00": {
+     "img": "samples/glm-5.3/prism-long_text-0051-00.webp",
+     "js": "samples/glm-5.3/prism-long_text-0051-00.js",
+     "status": "ok"
+    },
+    "prism-entity-0011-00": {
+     "img": "samples/glm-5.3/prism-entity-0011-00.webp",
+     "js": "samples/glm-5.3/prism-entity-0011-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0084-00": {
+     "img": "samples/glm-5.3/prism-long_text-0084-00.webp",
+     "js": "samples/glm-5.3/prism-long_text-0084-00.js",
+     "status": "ok"
+    },
+    "prism-affection-0077-00": {
+     "img": "samples/glm-5.3/prism-affection-0077-00.webp",
+     "js": "samples/glm-5.3/prism-affection-0077-00.js",
+     "status": "ok"
+    }
+   }
+  },
+  "Mistral Large 4": {
+   "slug": "mistral-large-4",
+   "arm": "results/t2i-frontier-20261115/arms/mistral-large-4-net",
+   "how_verified": "Per-case scores/ reproduce the table: GenEval2 GM 45.44 AM 69.85 (713/800 = 89.1%), PRISM align 4.871 aesth 3.651; this is the only arm with images.",
+   "items": {
+    "geneval2-0375-00": {
+     "img": null,
+     "js": "samples/mistral-large-4/geneval2-0375-00.js",
+     "status": "failed",
+     "note": "row status code_error; no image; error: render() threw: ReferenceError: render is not defined\n    at <anonymous>:6:19\n    at pptr:;CdpFrame.%3Canonymous%3E%20(f; finish_reason stop, 4866 completion tokens"
+    },
+    "geneval2-0193-00": {
+     "img": null,
+     "js": "samples/mistral-large-4/geneval2-0193-00.js",
+     "status": "failed",
+     "note": "row status code_error; no image; error: render() threw: TypeError: stops is not iterable\n    at rg (<anonymous>:20:99)\n    at render (<anonymous>:108:13)\n    at; finish_reason stop, 7823 completion tokens"
+    },
+    "geneval2-0055-00": {
+     "img": null,
+     "js": "samples/mistral-large-4/geneval2-0055-00.js",
+     "status": "failed",
+     "note": "row status code_error; no image; error: render() threw: ReferenceError: render is not defined\n    at <anonymous>:6:19\n    at pptr:;CdpFrame.%3Canonymous%3E%20(f; finish_reason stop, 7319 completion tokens"
+    },
+    "geneval2-0020-00": {
+     "img": "samples/mistral-large-4/geneval2-0020-00.webp",
+     "js": "samples/mistral-large-4/geneval2-0020-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0051-00": {
+     "img": "samples/mistral-large-4/prism-long_text-0051-00.webp",
+     "js": "samples/mistral-large-4/prism-long_text-0051-00.js",
+     "status": "ok"
+    },
+    "prism-entity-0011-00": {
+     "img": "samples/mistral-large-4/prism-entity-0011-00.webp",
+     "js": "samples/mistral-large-4/prism-entity-0011-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0084-00": {
+     "img": "samples/mistral-large-4/prism-long_text-0084-00.webp",
+     "js": "samples/mistral-large-4/prism-long_text-0084-00.js",
+     "status": "ok"
+    },
+    "prism-affection-0077-00": {
+     "img": "samples/mistral-large-4/prism-affection-0077-00.webp",
+     "js": "samples/mistral-large-4/prism-affection-0077-00.js",
+     "status": "ok"
+    }
+   }
+  },
+  "GPT-5.6 Sol": {
+   "slug": "gpt-5.6-sol",
+   "arm": "results/t2i-teachers-bench-20261103/arms/gpt-5.6-sol",
+   "how_verified": "Per-case scores/ reproduce the table: GenEval2 GM 62.15 AM 84.32 (792/800 = 99.0%), PRISM align 6.581 aesth 4.956 (686/700 = 98.0%).",
+   "items": {
+    "geneval2-0375-00": {
+     "img": "samples/gpt-5.6-sol/geneval2-0375-00.webp",
+     "js": "samples/gpt-5.6-sol/geneval2-0375-00.js",
+     "status": "ok"
+    },
+    "geneval2-0193-00": {
+     "img": "samples/gpt-5.6-sol/geneval2-0193-00.webp",
+     "js": "samples/gpt-5.6-sol/geneval2-0193-00.js",
+     "status": "ok"
+    },
+    "geneval2-0055-00": {
+     "img": "samples/gpt-5.6-sol/geneval2-0055-00.webp",
+     "js": "samples/gpt-5.6-sol/geneval2-0055-00.js",
+     "status": "ok"
+    },
+    "geneval2-0020-00": {
+     "img": "samples/gpt-5.6-sol/geneval2-0020-00.webp",
+     "js": "samples/gpt-5.6-sol/geneval2-0020-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0051-00": {
+     "img": "samples/gpt-5.6-sol/prism-long_text-0051-00.webp",
+     "js": "samples/gpt-5.6-sol/prism-long_text-0051-00.js",
+     "status": "ok"
+    },
+    "prism-entity-0011-00": {
+     "img": "samples/gpt-5.6-sol/prism-entity-0011-00.webp",
+     "js": "samples/gpt-5.6-sol/prism-entity-0011-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0084-00": {
+     "img": "samples/gpt-5.6-sol/prism-long_text-0084-00.webp",
+     "js": "samples/gpt-5.6-sol/prism-long_text-0084-00.js",
+     "status": "ok"
+    },
+    "prism-affection-0077-00": {
+     "img": "samples/gpt-5.6-sol/prism-affection-0077-00.webp",
+     "js": "samples/gpt-5.6-sol/prism-affection-0077-00.js",
+     "status": "ok"
+    }
+   }
+  },
+  "GPT-5.6 Terra": {
+   "slug": "gpt-5.6-terra",
+   "arm": "results/t2i-teachers-bench-20261103/arms/gpt-5.6-terra",
+   "how_verified": "Per-case scores/ reproduce the table: GenEval2 GM 47.04 AM 74.42 (768/800 = 96.0%), PRISM align 6.183 aesth 4.449 (680/700 = 97.1%).",
+   "items": {
+    "geneval2-0375-00": {
+     "img": "samples/gpt-5.6-terra/geneval2-0375-00.webp",
+     "js": "samples/gpt-5.6-terra/geneval2-0375-00.js",
+     "status": "ok"
+    },
+    "geneval2-0193-00": {
+     "img": "samples/gpt-5.6-terra/geneval2-0193-00.webp",
+     "js": "samples/gpt-5.6-terra/geneval2-0193-00.js",
+     "status": "ok"
+    },
+    "geneval2-0055-00": {
+     "img": "samples/gpt-5.6-terra/geneval2-0055-00.webp",
+     "js": "samples/gpt-5.6-terra/geneval2-0055-00.js",
+     "status": "ok"
+    },
+    "geneval2-0020-00": {
+     "img": "samples/gpt-5.6-terra/geneval2-0020-00.webp",
+     "js": "samples/gpt-5.6-terra/geneval2-0020-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0051-00": {
+     "img": "samples/gpt-5.6-terra/prism-long_text-0051-00.webp",
+     "js": "samples/gpt-5.6-terra/prism-long_text-0051-00.js",
+     "status": "ok"
+    },
+    "prism-entity-0011-00": {
+     "img": "samples/gpt-5.6-terra/prism-entity-0011-00.webp",
+     "js": "samples/gpt-5.6-terra/prism-entity-0011-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0084-00": {
+     "img": "samples/gpt-5.6-terra/prism-long_text-0084-00.webp",
+     "js": "samples/gpt-5.6-terra/prism-long_text-0084-00.js",
+     "status": "ok"
+    },
+    "prism-affection-0077-00": {
+     "img": "samples/gpt-5.6-terra/prism-affection-0077-00.webp",
+     "js": "samples/gpt-5.6-terra/prism-affection-0077-00.js",
+     "status": "ok"
+    }
+   }
+  },
+  "GPT-5.6 Luna": {
+   "slug": "gpt-5.6-luna",
+   "arm": "results/t2i-teachers-bench-20261103/arms/gpt-5.6-luna",
+   "how_verified": "Per-case scores/ reproduce GenEval2 GM 43.05 AM 71.96 (786/800 = 98.3%) and PRISM aesth 3.933; PRISM align is 5.689 against 5.68 in the table (669 scored vs 668), a one-image difference.",
+   "items": {
+    "geneval2-0375-00": {
+     "img": "samples/gpt-5.6-luna/geneval2-0375-00.webp",
+     "js": "samples/gpt-5.6-luna/geneval2-0375-00.js",
+     "status": "ok"
+    },
+    "geneval2-0193-00": {
+     "img": null,
+     "js": "samples/gpt-5.6-luna/geneval2-0193-00.js",
+     "status": "failed",
+     "note": "row status timeout; no image; error: Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if; finish_reason stop, 3686 completion tokens"
+    },
+    "geneval2-0055-00": {
+     "img": "samples/gpt-5.6-luna/geneval2-0055-00.webp",
+     "js": "samples/gpt-5.6-luna/geneval2-0055-00.js",
+     "status": "ok"
+    },
+    "geneval2-0020-00": {
+     "img": "samples/gpt-5.6-luna/geneval2-0020-00.webp",
+     "js": "samples/gpt-5.6-luna/geneval2-0020-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0051-00": {
+     "img": "samples/gpt-5.6-luna/prism-long_text-0051-00.webp",
+     "js": "samples/gpt-5.6-luna/prism-long_text-0051-00.js",
+     "status": "ok"
+    },
+    "prism-entity-0011-00": {
+     "img": "samples/gpt-5.6-luna/prism-entity-0011-00.webp",
+     "js": "samples/gpt-5.6-luna/prism-entity-0011-00.js",
+     "status": "ok"
+    },
+    "prism-long_text-0084-00": {
+     "img": "samples/gpt-5.6-luna/prism-long_text-0084-00.webp",
+     "js": "samples/gpt-5.6-luna/prism-long_text-0084-00.js",
+     "status": "ok"
+    },
+    "prism-affection-0077-00": {
+     "img": "samples/gpt-5.6-luna/prism-affection-0077-00.webp",
+     "js": "samples/gpt-5.6-luna/prism-affection-0077-00.js",
+     "status": "ok"
+    }
+   }
+  }
+ },
+ "no_samples": {
+  "Qwen3.5-9B": "Table numbers match results/t2i-qwen3.5-9b-evals-20261117/scores.csv (1.2 / 6.2 / 0.64 / 0.42), but that run has only cases.jsonl and scores.csv locally; its images/ and programs/ are not on this machine. The eval-ladder base-qwen3.5-9b run is a different run (GM 1.0, AM 6.5) and is not used.",
+  "Qwen3.5-9B + SFT": "Table numbers match results/t2i-qwen3.5-9b-evals-20261117/scores.csv (26.4 / 57.5 / 4.01 / 2.65), but the run's images and programs are not on this machine.",
+  "Qwen3.5-9B + GRPO IPR": "Table numbers match results/t2i-qwen3.5-9b-evals-20261117/scores.csv (38.4 / 69.7 / 4.68 / 3.19), but the run's images and programs are not on this machine."
+ }
+}

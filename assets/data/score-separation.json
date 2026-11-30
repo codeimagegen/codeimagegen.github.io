@@ -1,0 +1,97 @@
+{
+ "source": "experiments/score_separation_figure/figure.py common_set() (results/reasoned-judges-20261123/merged.csv GenEval2 rows; labels and pairing of experiments/leniency/analyse.py). Same data as paper Fig. score_separation (a).",
+ "edges": [
+  40,
+  50,
+  60,
+  70,
+  80,
+  90,
+  100
+ ],
+ "note": "bins [40,50) ... [90,100]; share of all correct / all incorrect images of that judge (images below 40 not shown, under 4%)",
+ "n_correct": 1086,
+ "n_incorrect": 2856,
+ "judges": {
+  "IR": {
+   "correct": [
+    1.38,
+    0.18,
+    1.75,
+    5.34,
+    5.71,
+    85.64
+   ],
+   "incorrect": [
+    7.04,
+    2.24,
+    9.07,
+    15.76,
+    13.52,
+    49.75
+   ],
+   "incorrect_ge90": 49.8,
+   "correct_ge90": 85.6
+  },
+  "PR": {
+   "correct": [
+    1.38,
+    0.92,
+    2.3,
+    10.59,
+    19.06,
+    65.65
+   ],
+   "incorrect": [
+    7.63,
+    3.85,
+    11.03,
+    21.74,
+    20.2,
+    33.09
+   ],
+   "incorrect_ge90": 33.1,
+   "correct_ge90": 65.7
+  },
+  "IPR": {
+   "correct": [
+    1.2,
+    0.74,
+    4.24,
+    11.97,
+    17.59,
+    64.18
+   ],
+   "incorrect": [
+    9.91,
+    5.78,
+    13.87,
+    22.41,
+    17.65,
+    26.58
+   ],
+   "incorrect_ge90": 26.6,
+   "correct_ge90": 64.2
+  },
+  "avgR": {
+   "correct": [
+    0.46,
+    1.1,
+    1.38,
+    6.17,
+    15.38,
+    75.51
+   ],
+   "incorrect": [
+    4.41,
+    5.64,
+    9.7,
+    16.74,
+    24.37,
+    37.15
+   ],
+   "incorrect_ge90": 37.1,
+   "correct_ge90": 75.5
+  }
+ }
+}

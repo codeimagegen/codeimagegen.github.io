@@ -1,0 +1,499 @@
+{
+ "source": "results/reward-joint-20261123/examples.json (figure paper/arxiv/figures/supp/reward-joint-examples.pdf)",
+ "rule": "Examples hand-picked by the authors on 29 Nov 2026 (project-page-picker/joint.html) from the pools defined below; they replace an earlier seeded random draw (seed 20261123).\n\nExamples from the two IR/PR disagreement corners, picked by a rule fixed in advance. Free and local.\n\nPool: GenEval2 programs (old 14 Nov set + new 21 Nov set) with all three judge scores, the PNG the judges saw\n(sha256 checked against the benchmark record) and GenEval2 atom marks. An atom below 0.5 = the evaluator marks\nthat question wrong (repo convention).\nRows: A  IR >= 80 and PR <= 55  (image looks right, program judge says no)\n      B  PR >= 80 and IR <= 55  (program judge says yes, image judge says no)\n      C  IR >= 80 and PR >= 80  (both agree it is good)\nA corner with fewer than 12 programs is relaxed by 5 points on both thresholds at a time (logged).",
+ "row_summaries": {
+  "A": {
+   "n": 32,
+   "n_prompts": 32,
+   "IR": {
+    "v": 88.75,
+    "lo": 87.21875,
+    "hi": 90.28203124999999
+   },
+   "PR": {
+    "v": 48.46875,
+    "lo": 46.65546875,
+    "hi": 50.1875
+   },
+   "IPR": {
+    "v": 54.1875,
+    "lo": 50.75,
+    "hi": 57.65625
+   },
+   "lower of IR/PR": {
+    "v": 48.46875,
+    "lo": 46.65546875,
+    "hi": 50.1875
+   },
+   "mean of IR/PR": {
+    "v": 68.609375,
+    "lo": 67.421875,
+    "hi": 69.71875
+   },
+   "share with an error": {
+    "v": 0.9375,
+    "lo": 0.84375,
+    "hi": 1.0
+   }
+  },
+  "B": {
+   "n": 26,
+   "n_prompts": 23,
+   "IR": {
+    "v": 38.92307692307692,
+    "lo": 35.166666666666664,
+    "hi": 42.28
+   },
+   "PR": {
+    "v": 88.88461538461539,
+    "lo": 87.52169565217392,
+    "hi": 90.21739130434783
+   },
+   "IPR": {
+    "v": 43.03846153846154,
+    "lo": 38.384,
+    "hi": 47.481944444444444
+   },
+   "lower of IR/PR": {
+    "v": 38.92307692307692,
+    "lo": 35.166666666666664,
+    "hi": 42.28
+   },
+   "mean of IR/PR": {
+    "v": 63.90384615384615,
+    "lo": 61.94642857142857,
+    "hi": 65.6925
+   },
+   "share with an error": {
+    "v": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   }
+  },
+  "C": {
+   "n": 1493,
+   "n_prompts": 250,
+   "IR": {
+    "v": 94.55592766242465,
+    "lo": 94.24656831526129,
+    "hi": 94.85909257038884
+   },
+   "PR": {
+    "v": 89.68519758874749,
+    "lo": 89.30182558338039,
+    "hi": 90.0346926053509
+   },
+   "IPR": {
+    "v": 88.45210984594776,
+    "lo": 87.87676678729652,
+    "hi": 89.00202357879513
+   },
+   "lower of IR/PR": {
+    "v": 89.53382451440054,
+    "lo": 89.15609630872824,
+    "hi": 89.88954390866486
+   },
+   "mean of IR/PR": {
+    "v": 92.12056262558608,
+    "lo": 91.81100023888568,
+    "hi": 92.42871985761137
+   },
+   "share with an error": {
+    "v": 0.6503683858004019,
+    "lo": 0.6092887395170467,
+    "hi": 0.6904318303451966
+   }
+  }
+ },
+ "examples": [
+  {
+   "key": "A1",
+   "row": "A",
+   "row_label": "Image looks right, program judge says no",
+   "row_condition": "IR >= 80 and PR <= 55",
+   "id": "geneval2-0275-02",
+   "prompt": "a sparkling violin on top of a zebra, and a truck",
+   "IR": 86.0,
+   "PR": 42.0,
+   "IPR": 41.0,
+   "geneval2_wrong_questions": [
+    {
+     "q": "How many violins are in the image?",
+     "a": "one",
+     "skill": "count",
+     "atom": 8.590699077588198e-05
+    },
+    {
+     "q": "Are there any violins in the image?",
+     "a": "Yes",
+     "skill": "object",
+     "atom": 0.0007096853168627321
+    },
+    {
+     "q": "Is the violin on top of the zebra?",
+     "a": "Yes",
+     "skill": "position",
+     "atom": 0.37754115743327077
+    },
+    {
+     "q": "Are there any zebras in the image?",
+     "a": "Yes",
+     "skill": "object",
+     "atom": 0.06008951116433536
+    }
+   ],
+   "png": "joint/A1.png",
+   "js": "joint/A1.js",
+   "source_image": "results/sftbo8-extra-20261121-gadi/run/arms/sft-r64-nococo-2ep/images-rerender/geneval2-0275-02.png",
+   "source_program": "results/sftbo8-extra-20261121-gadi/run/arms/sft-r64-nococo-2ep/programs/geneval2-0275-02.js"
+  },
+  {
+   "key": "A2",
+   "row": "A",
+   "row_label": "Image looks right, program judge says no",
+   "row_condition": "IR >= 80 and PR <= 55",
+   "id": "geneval2-0369-05",
+   "prompt": "four birds on top of a kangaroo, and seven penguins",
+   "IR": 94.0,
+   "PR": 46.0,
+   "IPR": 64.0,
+   "geneval2_wrong_questions": [
+    {
+     "q": "How many birds are in the image?",
+     "a": "four",
+     "skill": "count",
+     "atom": 9.810058081707781e-06
+    }
+   ],
+   "png": "joint/A2.png",
+   "js": "joint/A2.js",
+   "source_image": "results/t2i-sftbo8-20261114/run/arms/sft-r64-nococo-2ep/images-rerender/geneval2-0369-05.png",
+   "source_program": "results/t2i-sftbo8-20261114/run/arms/sft-r64-nococo-2ep/programs/geneval2-0369-05.js"
+  },
+  {
+   "key": "A3",
+   "row": "A",
+   "row_label": "Image looks right, program judge says no",
+   "row_condition": "IR >= 80 and PR <= 55",
+   "id": "geneval2-0621-07",
+   "prompt": "two yellow kangaroos in front of a yellow pig to the left of a brown koala",
+   "IR": 91.0,
+   "PR": 54.0,
+   "IPR": 48.0,
+   "geneval2_wrong_questions": [
+    {
+     "q": "How many kangaroos are in the image?",
+     "a": "two",
+     "skill": "count",
+     "atom": 3.824739584099013e-05
+    },
+    {
+     "q": "Are there any kangaroos in the image?",
+     "a": "Yes",
+     "skill": "object",
+     "atom": 4.363750789458124e-09
+    },
+    {
+     "q": "How many pigs are in the image?",
+     "a": "one",
+     "skill": "count",
+     "atom": 0.0007548768680059048
+    },
+    {
+     "q": "How many koalas are in the image?",
+     "a": "one",
+     "skill": "count",
+     "atom": 2.3860121672539467e-07
+    },
+    {
+     "q": "Are there any koalas in the image?",
+     "a": "Yes",
+     "skill": "object",
+     "atom": 1.1862173206268771e-08
+    }
+   ],
+   "png": "joint/A3.png",
+   "js": "joint/A3.js",
+   "source_image": "results/t2i-sftbo8-20261114/run/arms/sft-r64-nococo-2ep/images-rerender/geneval2-0621-07.png",
+   "source_program": "results/t2i-sftbo8-20261114/run/arms/sft-r64-nococo-2ep/programs/geneval2-0621-07.js"
+  },
+  {
+   "key": "A4",
+   "row": "A",
+   "row_label": "Image looks right, program judge says no",
+   "row_condition": "IR >= 80 and PR <= 55",
+   "id": "geneval2-0568-06",
+   "prompt": "a horse chasing six dogs behind four checkered umbrellas",
+   "IR": 81.0,
+   "PR": 54.0,
+   "IPR": 49.0,
+   "geneval2_wrong_questions": [
+    {
+     "q": "How many horses are in the image?",
+     "a": "one",
+     "skill": "count",
+     "atom": 0.220421249793525
+    },
+    {
+     "q": "Are there any horses in the image?",
+     "a": "Yes",
+     "skill": "object",
+     "atom": 0.029313088444125057
+    },
+    {
+     "q": "Is the horse chasing the dogs?",
+     "a": "Yes",
+     "skill": "verb",
+     "atom": 0.0001584383350933952
+    },
+    {
+     "q": "How many dogs are in the image?",
+     "a": "six",
+     "skill": "count",
+     "atom": 0.013425689403395225
+    },
+    {
+     "q": "Are there any dogs in the image?",
+     "a": "Yes",
+     "skill": "object",
+     "atom": 0.3208238767634768
+    },
+    {
+     "q": "Are the dogs behind the umbrellas?",
+     "a": "Yes",
+     "skill": "position",
+     "atom": 0.4378237296701979
+    }
+   ],
+   "png": "joint/A4.png",
+   "js": "joint/A4.js",
+   "source_image": "results/sftbo8-extra-20261121-gadi/run/arms/sft-r64-nococo-2ep/images-rerender/geneval2-0568-06.png",
+   "source_program": "results/sftbo8-extra-20261121-gadi/run/arms/sft-r64-nococo-2ep/programs/geneval2-0568-06.js"
+  },
+  {
+   "key": "B1",
+   "row": "B",
+   "row_label": "Program judge says yes, image judge says no",
+   "row_condition": "PR >= 80 and IR <= 55",
+   "id": "geneval2-0667-10",
+   "prompt": "five bears to the right of four plastic sheeps behind three trumpets",
+   "IR": 43.0,
+   "PR": 83.0,
+   "IPR": 40.0,
+   "geneval2_wrong_questions": [
+    {
+     "q": "How many bears are in the image?",
+     "a": "five",
+     "skill": "count",
+     "atom": 2.4212600386142493e-10
+    },
+    {
+     "q": "Are there any bears in the image?",
+     "a": "Yes",
+     "skill": "object",
+     "atom": 8.424270298411459e-12
+    },
+    {
+     "q": "Are the bears to the right of the sheeps?",
+     "a": "Yes",
+     "skill": "position",
+     "atom": 0.00033535715657741216
+    },
+    {
+     "q": "Are the sheeps plastic?",
+     "a": "Yes",
+     "skill": "attribute",
+     "atom": 0.010987034579450938
+    },
+    {
+     "q": "Are the sheeps behind the trumpets?",
+     "a": "Yes",
+     "skill": "position",
+     "atom": 0.1824279751207385
+    }
+   ],
+   "png": "joint/B1.png",
+   "js": "joint/B1.js",
+   "source_image": "results/t2i-sftbo8-20261114/run/arms/sft-r64-nococo-2ep/images-rerender/geneval2-0667-10.png",
+   "source_program": "results/t2i-sftbo8-20261114/run/arms/sft-r64-nococo-2ep/programs/geneval2-0667-10.js"
+  },
+  {
+   "key": "B2",
+   "row": "B",
+   "row_label": "Program judge says yes, image judge says no",
+   "row_condition": "PR >= 80 and IR <= 55",
+   "id": "geneval2-0057-03",
+   "prompt": "five flamingos and a croissant",
+   "IR": 48.0,
+   "PR": 85.0,
+   "IPR": 55.0,
+   "geneval2_wrong_questions": [
+    {
+     "q": "How many croissants are in the image?",
+     "a": "one",
+     "skill": "count",
+     "atom": 4.4766701106944766e-12
+    },
+    {
+     "q": "Are there any croissants in the image?",
+     "a": "Yes",
+     "skill": "object",
+     "atom": 1.6937974935030672e-10
+    }
+   ],
+   "png": "joint/B2.png",
+   "js": "joint/B2.js",
+   "source_image": "results/sftbo8-extra-20261121-gadi/run/arms/sft-r64-nococo-2ep/images-rerender/geneval2-0057-03.png",
+   "source_program": "results/sftbo8-extra-20261121-gadi/run/arms/sft-r64-nococo-2ep/programs/geneval2-0057-03.js"
+  },
+  {
+   "key": "B3",
+   "row": "B",
+   "row_label": "Program judge says yes, image judge says no",
+   "row_condition": "PR >= 80 and IR <= 55",
+   "id": "geneval2-0392-02",
+   "prompt": "four cows and three croissants and five monkeys",
+   "IR": 48.0,
+   "PR": 88.0,
+   "IPR": 61.0,
+   "geneval2_wrong_questions": [
+    {
+     "q": "How many cows are in the image?",
+     "a": "four",
+     "skill": "count",
+     "atom": 2.4721058727322923e-06
+    },
+    {
+     "q": "How many croissants are in the image?",
+     "a": "three",
+     "skill": "count",
+     "atom": 1.2722897584958126e-11
+    },
+    {
+     "q": "Are there any croissants in the image?",
+     "a": "Yes",
+     "skill": "object",
+     "atom": 3.5839491657264045e-10
+    }
+   ],
+   "png": "joint/B3.png",
+   "js": "joint/B3.js",
+   "source_image": "results/t2i-sftbo8-20261114/run/arms/sft-r64-nococo-2ep/images-rerender/geneval2-0392-02.png",
+   "source_program": "results/t2i-sftbo8-20261114/run/arms/sft-r64-nococo-2ep/programs/geneval2-0392-02.js"
+  },
+  {
+   "key": "B4",
+   "row": "B",
+   "row_label": "Program judge says yes, image judge says no",
+   "row_condition": "PR >= 80 and IR <= 55",
+   "id": "geneval2-0378-06",
+   "prompt": "four koalas, and a brown truck under a clock",
+   "IR": 35.0,
+   "PR": 93.0,
+   "IPR": 35.0,
+   "geneval2_wrong_questions": [
+    {
+     "q": "How many koalas are in the image?",
+     "a": "four",
+     "skill": "count",
+     "atom": 1.1542061388861753e-09
+    },
+    {
+     "q": "Are there any koalas in the image?",
+     "a": "Yes",
+     "skill": "object",
+     "atom": 1.2501740916352507e-09
+    }
+   ],
+   "png": "joint/B4.png",
+   "js": "joint/B4.js",
+   "source_image": "results/sftbo8-extra-20261121-gadi/run/arms/sft-r64-nococo-2ep/images-rerender/geneval2-0378-06.png",
+   "source_program": "results/sftbo8-extra-20261121-gadi/run/arms/sft-r64-nococo-2ep/programs/geneval2-0378-06.js"
+  },
+  {
+   "key": "C1",
+   "row": "C",
+   "row_label": "Both judges agree it is good",
+   "row_condition": "IR >= 80 and PR >= 80",
+   "id": "geneval2-0238-04",
+   "prompt": "seven striped cars and three dogs",
+   "IR": 98.0,
+   "PR": 95.0,
+   "IPR": 97.0,
+   "geneval2_wrong_questions": [],
+   "png": "joint/C1.png",
+   "js": "joint/C1.js",
+   "source_image": "results/t2i-sftbo8-20261114/run/arms/sft-r64-nococo-2ep/images-rerender/geneval2-0238-04.png",
+   "source_program": "results/t2i-sftbo8-20261114/run/arms/sft-r64-nococo-2ep/programs/geneval2-0238-04.js"
+  },
+  {
+   "key": "C2",
+   "row": "C",
+   "row_label": "Both judges agree it is good",
+   "row_condition": "IR >= 80 and PR >= 80",
+   "id": "geneval2-0625-10",
+   "prompt": "a checkered toy in front of six yellow bears in front of a sparkling clock",
+   "IR": 94.0,
+   "PR": 86.0,
+   "IPR": 78.0,
+   "geneval2_wrong_questions": [
+    {
+     "q": "How many toys are in the image?",
+     "a": "one",
+     "skill": "count",
+     "atom": 5.919779753680687e-09
+    }
+   ],
+   "png": "joint/C2.png",
+   "js": "joint/C2.js",
+   "source_image": "results/sftbo8-extra-20261121-gadi/run/arms/sft-r64-nococo-2ep/images-rerender/geneval2-0625-10.png",
+   "source_program": "results/sftbo8-extra-20261121-gadi/run/arms/sft-r64-nococo-2ep/programs/geneval2-0625-10.js"
+  },
+  {
+   "key": "C3",
+   "row": "C",
+   "row_label": "Both judges agree it is good",
+   "row_condition": "IR >= 80 and PR >= 80",
+   "id": "geneval2-0392-00",
+   "prompt": "four cows and three croissants and five monkeys",
+   "IR": 98.0,
+   "PR": 86.0,
+   "IPR": 88.0,
+   "geneval2_wrong_questions": [
+    {
+     "q": "How many croissants are in the image?",
+     "a": "three",
+     "skill": "count",
+     "atom": 0.09527281438368836
+    }
+   ],
+   "png": "joint/C3.png",
+   "js": "joint/C3.js",
+   "source_image": "results/t2i-sftbo8-20261114/run/arms/sft-r64-nococo-2ep/images-rerender/geneval2-0392-00.png",
+   "source_program": "results/t2i-sftbo8-20261114/run/arms/sft-r64-nococo-2ep/programs/geneval2-0392-00.js"
+  },
+  {
+   "key": "C4",
+   "row": "C",
+   "row_label": "Both judges agree it is good",
+   "row_condition": "IR >= 80 and PR >= 80",
+   "id": "geneval2-0120-05",
+   "prompt": "two lions and a glass giraffe",
+   "IR": 92.0,
+   "PR": 87.0,
+   "IPR": 85.0,
+   "geneval2_wrong_questions": [
+    {
+     "q": "Is the giraffe glass?",
+     "a": "Yes",
+     "skill": "attribute",
+     "atom": 0.2227013237427311
+    }
+   ],
+   "png": "joint/C4.png",
+   "js": "joint/C4.js",
+   "source_image": "results/sftbo8-extra-20261121-gadi/run/arms/sft-r64-nococo-2ep/images-rerender/geneval2-0120-05.png",
+   "source_program": "results/sftbo8-extra-20261121-gadi/run/arms/sft-r64-nococo-2ep/programs/geneval2-0120-05.js"
+  }
+ ]
+}

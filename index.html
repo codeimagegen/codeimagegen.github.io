@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code-based Image Generation</title>
+<meta name="description" content="An LLM writes a program and a fixed renderer draws it. We post-train open-source LLMs with SFT and GRPO, and show that a judge shown both the image and the program gives a better reward.">
+<meta name="theme-color" content="#F7F7F5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Code-based Image Generation: Benchmarking, Baselines, and Improved Rewards">
+<meta property="og:description" content="An LLM writes a program and a fixed renderer draws it. SFT and GRPO for open-source LLMs, and a better reward from a judge shown both the image and the program.">
+<meta property="og:image" content="https://codeimagegen.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Code-based Image Generation: Benchmarking, Baselines, and Improved Rewards">
+<meta name="twitter:description" content="An LLM writes a program and a fixed renderer draws it. SFT and GRPO for open-source LLMs, and a better reward from a judge shown both the image and the program.">
+<meta name="twitter:image" content="https://codeimagegen.github.io/assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
+<!-- DEPLOY: bump ASSET_VERSION on every deploy. It is appended as ?v= to fonts.css, style.css, data.js and
+     page.js, so browsers do not keep an old cached copy of one file next to a new copy of another.
+     Also bump the two ?v= values in the <noscript> fallback below. -->
+<script>
+window.ASSET_VERSION = "20261130v4";
+// preview only: ?layout=standard shows the 16px abstract under a full-size teaser. Remove once chosen.
+if (/layout=standard/.test(location.search)) document.documentElement.classList.add("std");
+(function (v) {
+  document.write('<link rel="stylesheet" href="assets/fonts/fonts.css?v=' + v + '">' +
+    '<link rel="stylesheet" href="style.css?v=' + v + '">' +
+    '<script src="data.js?v=' + v + '"><\/script>' +
+    '<script src="knobs.js?v=' + v + '"><\/script>' +
+    '<script src="page.js?v=' + v + '" defer><\/script>');
+})(window.ASSET_VERSION);
+</script>
+<noscript><link rel="stylesheet" href="assets/fonts/fonts.css?v=20261130v3"><link rel="stylesheet" href="style.css?v=20261130v3"></noscript>
+</head>
+<body>
+
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+  <p class="side-head">Contents</p>
+  <ol class="toc" id="toc"></ol>
+  <div class="side-bottom">
+    <dl class="key" aria-label="Colour key"></dl>
+    <div class="theme-switch" role="group" aria-label="Page theme"><button type="button" data-theme-set="light" aria-pressed="true">Light</button><button type="button" data-theme-set="dark" aria-pressed="false">Dark</button></div>
+  </div>
+</nav>
+<div class="topbar" id="topbar">
+  <a class="tb-lb" href="#leaderboard">Leaderboard</a>
+  <button type="button" class="toc-btn" id="toc-btn" aria-haspopup="dialog" aria-controls="toc-sheet"><span class="tb-label">Contents</span><span class="tb-cur" id="toc-cur"></span><svg class="tb-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3,6 L8,11 L13,6"/></svg></button>
+</div>
+<dialog class="sheet" id="toc-sheet" aria-label="Contents">
+  <div class="sheet-head"><p class="side-head">Contents</p><button type="button" class="link-btn" id="toc-close">Close</button></div>
+  <dl class="key" aria-label="Colour key"></dl>
+  <ol class="toc" id="toc-sheet-list"></ol>
+  <div class="theme-switch" role="group" aria-label="Page theme"><button type="button" data-theme-set="light" aria-pressed="true">Light</button><button type="button" data-theme-set="dark" aria-pressed="false">Dark</button></div>
+</dialog>
+
+<div class="main">
+
+<!-- top -->
+<header id="top" class="hero" data-toc="" data-short="Overview">
+  <h1 class="hero-title"><span><span class="nw">Code-based</span> Image Generation:</span> <span>Benchmarking, Baselines, and Improved Rewards</span></h1>
+  <p class="hero-authors"><span data-t="authors"></span><br><span class="hero-affil" data-t="affiliation"></span></p>
+  <nav class="linkrow" data-links aria-label="Leaderboard, paper, code and models"></nav>
+  <figure class="mosaic-fig">
+    <div class="mosaic" id="mosaic" aria-label="21 images, each drawn by a program"></div>
+    <figcaption>An LLM writes a program. A fixed renderer draws it. Select an image to read its program.</figcaption>
+  </figure>
+</header>
+
+<section class="abstract" id="abstract" aria-labelledby="abstract-h">
+  <h2 class="sub-h" id="abstract-h">Abstract</h2>
+  <p data-t="abstract"></p>
+</section>
+
+<!-- code-based image generation -->
+<section class="part" id="cig" data-toc="1" data-short="CIG">
+  <header class="part-head">
+    <p class="part-n">Code-based image generation</p>
+    <h2>An LLM generates code, and a renderer turns it into an image</h2>
+  </header>
+  <div class="prose">
+    <p>Image generation models, such as diffusion and autoregressive models, generate images in pixel or latent spaces. An LLM instead generates code, and a renderer turns the program into an image. We call this paradigm code-based image generation (CIG).</p>
+  </div>
+  <figure class="figure" id="f-method">
+    <h3 class="fig-title">An image model generates in latent space; an LLM generates a program that a fixed renderer draws</h3>
+    <div class="chart-box method-box" id="method-chart"></div>
+    <div class="knobs"><label class="knob-ctl"><span>Edit line 2: <code>sun(<output id="sun-out">47</output>);</code></span><input type="range" id="sun-x" min="8" max="56" step="1" value="47" aria-label="Sun position, line 2 of the program"></label></div>
+    <figcaption>A program can be read, checked and edited, while an image can only be viewed. The judge of an image model sees only the image; in CIG it can also read the program. Tap a shape or a line.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>CIG has three useful features.</p>
+    <ul>
+      <li><b>Deterministic rendering.</b> A fixed renderer executes the code, so improving image quality reduces to improving the code.</li>
+      <li><b>Interpretable.</b> Each image comes from a program that can be read.</li>
+      <li><b>Scales with coding capabilities.</b> A better coding model is a better image generator.</li>
+    </ul>
+    <p>CIG also allows a new reward signal: the judge can read the program, understand how the image is constructed, and check the prompt against it. But each single input has a drawback.</p>
+  </div>
+  <figure class="figure" id="hook">
+    <h3 class="fig-title">The same judge gives different answers when shown the image, the program or both</h3>
+    <div class="hook-controls">
+      <div class="switch" id="sees" role="group" aria-label="The judge sees">
+        <span class="switch-label" aria-hidden="true">The judge sees</span>
+        <button type="button" data-v="image" aria-pressed="false">image</button>
+        <button type="button" data-v="program" aria-pressed="false">program</button>
+        <button type="button" data-v="both" aria-pressed="true">both</button>
+      </div>
+      <div class="switch" id="mot-pick" role="group" aria-label="Example">
+        <span class="switch-label" aria-hidden="true">Example</span>
+        <button type="button" data-v="b" aria-pressed="true">bears</button>
+        <button type="button" data-v="a" aria-pressed="false">monkeys</button>
+      </div>
+    </div>
+    <div class="mot" data-key="a" hidden>
+      <div class="spread hook-spread" data-dim="">
+        <div class="plate"><div class="live" data-src="assets/motivation/a.js" data-poster="assets/motivation/a.webp"></div></div>
+        <div class="leaf"><p class="leaf-prompt"></p><pre class="code" tabindex="0" aria-label="Program excerpt"></pre></div>
+      </div>
+      <div class="verdict" aria-live="polite"><span class="ringed"><span class="big"></span></span><span class="unit"></span><span class="verdict-mark"></span><span class="pencil-note"></span></div>
+    </div>
+    <div class="mot" data-key="b">
+      <div class="spread hook-spread" data-dim="">
+        <div class="plate"><div class="live" data-src="assets/motivation/b.js" data-poster="assets/motivation/b.webp"></div></div>
+        <div class="leaf"><p class="leaf-prompt"></p><pre class="code" tabindex="0" aria-label="Program excerpt"></pre></div>
+      </div>
+      <div class="verdict" aria-live="polite"><span class="ringed"><span class="big"></span></span><span class="unit"></span><span class="verdict-mark"></span><span class="pencil-note"></span></div>
+    </div>
+    <figcaption>Real programs and real judge answers. Faded: what this judge is not shown. Monkeys score 0–10.</figcaption>
+    <p class="note">Source: bears from an earlier SFT model; monkeys from the final SFT model.</p>
+  </figure>
+  <div class="prose">
+    <p>An image-only judge struggles to tell what a crude shape is meant to be. A program-only judge struggles to tell whether an object in the code is visible.</p>
+    <p class="qs"><a href="#baselines">Can open-source LLMs learn CIG from stronger models?</a> Yes: after SFT and GRPO, our model, Pictor-27B, matches or beats its teacher mix.</p>
+    <p class="qs"><a href="#rewards">Does having the program enable a better reward?</a> Yes: the judge shown both gains <span data-n="gainOverBase.IPR" data-f="d1"></span> GenEval2 GM over the base model, against <span data-n="gainOverBase.PR" data-f="d1"></span> for the program alone and <span data-n="gainOverBase.IR" data-f="d1"></span> for the image alone.</p>
+  </div>
+</section>
+
+<!-- images are programs -->
+<section class="part" id="intro" data-toc="2" data-short="Images are programs">
+  <header class="part-head">
+    <p class="part-n">Images are programs</p>
+    <h2>Read and edit an image as a program</h2>
+    <p class="answer">A program can be read, changed and rendered again. The renderer is fixed, so a better image needs a better program.</p>
+  </header>
+  <figure class="figure" id="f-teaser" data-step="Read a program">
+    <h3 class="fig-title">Each teaser image is a program you can read and run</h3>
+    <div class="spread big" id="teaser-spread" data-dim="">
+      <div class="leaf"><p class="leaf-prompt" id="teaser-prompt"></p><pre class="code tall" id="teaser-code" tabindex="0" aria-label="Program"></pre></div>
+      <div class="plate"><div class="live wipe" id="teaser-live"></div><p class="plate-note" id="teaser-meta"></p></div>
+    </div>
+    <div class="thumbs" id="thumbs" role="group" aria-label="Choose a program"></div>
+    <figcaption>The 21 images of the paper teaser, in its order. Programs run in your browser in a sandbox with no network.</figcaption>
+    <p class="note" id="teaser-source">Source: IPR GRPO models of Qwen3.8-27B at update 250, temperature 1.0. Programs 1, 4, 18 and 21 come from the IPR model of the other-prompts setup, trained from an earlier SFT model.</p>
+  </figure>
+  <div class="prose">
+    <p>The model reads a text prompt and writes a JavaScript program. The renderer is headless Chrome. It opens a blank 512&times;512 page with no network and runs the program for at most 60 seconds. Rendering is deterministic, so a better image needs a better program.</p>
+  </div>
+
+  <figure class="figure" id="f-editor" data-step="Edit a program">
+    <h3 class="fig-title">Change a value in the program and the image follows</h3>
+    <div class="spread big" data-dim="">
+      <div class="leaf"><p class="leaf-prompt" id="ed-title">Program 11, read-only</p><pre class="code tall" id="ed-code" tabindex="0" aria-label="Program, read-only; the changed values are underlined"></pre></div>
+      <div class="plate"><div class="live" id="ed-live" data-poster="assets/teaser/11.webp"></div><p class="plate-note" id="ed-status" aria-live="polite"></p>
+    <div class="knobs" id="knobs" role="group" aria-label="Values in the program">
+      <label class="knob-ctl" data-k="headline"><span>Headline</span><input type="text" maxlength="24" autocomplete="off" spellcheck="false"></label>
+      <label class="knob-ctl" data-k="red"><span>Accent colour</span><input type="color"></label>
+      <label class="knob-ctl" data-k="size"><span>Headline size <output></output></span><input type="range"></label>
+      <button type="button" class="link-btn" id="ed-reset">Reset</button>
+    </div></div>
+    </div>
+    <figcaption>Prompt: <span id="ed-prompt"></span> Each control replaces one value in the program (underlined), and the same renderer draws it again. Program 11 of the set above.</figcaption>
+  </figure>
+</section>
+
+<!-- method -->
+<section class="part" id="method" data-toc="3" data-short="Method">
+  <header class="part-head">
+    <p class="part-n">Method</p>
+    <h2>Two stages: SFT, then GRPO</h2>
+  </header>
+  <div class="prose">
+    <p>Stage 1 is supervised fine-tuning on <span data-n="method.sftPairs" data-f="int"></span> prompt-program pairs from three teachers: GPT-5.6 Luna, Terra and Sol write 50%, 30% and 20% of the programs. A program is kept if it renders a non-blank image within the token limit. Stage 2 is GRPO: for each prompt the model writes <span data-n="method.groupSize"></span> programs, and a judge scores each one.</p>
+  </div>
+
+  <figure class="figure" id="f-grpo">
+    <h4 class="fig-title">One GRPO step: one prompt, a group of <span data-n="method.groupSize"></span> programs</h4>
+    <div class="chart-box method-box" id="grpo-chart"></div>
+    <figcaption>The model writes <span data-n="method.groupSize"></span> programs for one prompt, and the judge scores each. The advantage of a program is its score minus the group mean. Scores in the drawing are illustrative.</figcaption>
+  </figure>
+
+  <figure class="figure" id="f-rewards">
+    <h4 class="fig-title">Four rewards differ only in what the judge is shown</h4>
+    <table class="rw">
+      <thead><tr><th scope="col"><span class="sr">Reward</span></th><th scope="col">prompt</th><th scope="col">image</th><th scope="col">program</th><th scope="col">judge calls</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">IR</th><td>✓</td><td>✓</td><td class="no">–</td><td>1</td></tr>
+        <tr><th scope="row">PR</th><td>✓</td><td class="no">–</td><td>✓</td><td>1</td></tr>
+        <tr class="ipr"><th scope="row">IPR</th><td>✓</td><td>✓</td><td>✓</td><td>1</td></tr>
+        <tr><th scope="row">avgR</th><td>✓</td><td colspan="2">mean of the IR and PR scores</td><td>2</td></tr>
+      </tbody>
+    </table>
+    <figcaption>Same judge (GPT-6.1 Sol), same question: how well does the image match the prompt, 0 to 100. avgR uses both inputs in two separate calls, so each call still makes its single-input mistake.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>PR, IPR and the PR call of avgR read a cleaned program, with comments and unused code removed. The image is always rendered from the original program.</p>
+  </div>
+
+
+</section>
+
+<!-- leaderboard -->
+<section class="part p-bench" id="leaderboard" data-toc="4" data-short="Leaderboard">
+  <header class="part-head">
+    <p class="part-n">Benchmarking</p>
+    <h2>Leaderboard</h2>
+    <h3 class="q-h">How well do LLMs draw with code?</h3>
+    <p class="answer">Frontier models like GPT-6 Astra and Gemini 4 Argon have very strong scores, reaching about 70 on DPG-Bench and 40 strict score on GenOlympiad. Open-weight models and small language models like DeepSeek-V4.1-Flash and Claude Haiku 5.5 are worse.</p>
+    <p class="part-lede">Select a model to see six of its images.</p>
+  </header>
+  <div class="lb-card" id="lb-root" data-view="table">
+  <p class="lb-legend" aria-label="Colour key">
+    <span><svg class="im-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>Image model</span><span><i class="dot t-llm"></i>LLM</span>
+    <span><i class="dot t-ours"></i>Ours, <b style="color:var(--both)">IPR</b> in green</span></p>
+  <div class="lb-bar" id="lb-bar">
+    <div class="lb-bench" id="lb-bench" role="group" aria-label="Benchmark"></div>
+    <div class="lb-view" id="lb-view" role="group" aria-label="View">
+      <button type="button" class="chip-btn" data-v="table" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg>Table</button>
+      <button type="button" class="chip-btn" data-v="gallery" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Gallery</button>
+    </div>
+    <div class="lb-filters" id="lb-filters">
+      <div class="lb-chips" role="group" aria-label="Show">
+        <button type="button" class="chip-btn" data-f="all" aria-pressed="true">All</button>
+        <button type="button" class="chip-btn" data-f="image" aria-pressed="false"><i class="dot t-image"></i>Image models</button>
+        <button type="button" class="chip-btn" data-f="llm" aria-pressed="false"><i class="dot t-llm"></i>LLMs</button>
+        <button type="button" class="chip-btn" data-f="ours" aria-pressed="false"><i class="dot t-ours"></i>Ours</button>
+      </div>
+      <label class="lb-open"><input type="checkbox" data-open> Open weights only</label>
+    </div>
+    <button type="button" class="chip-btn lb-bench-btn" id="lb-bench-btn" aria-haspopup="dialog">Benchmark</button>
+    <button type="button" class="chip-btn lb-filter-btn" id="lb-filter-btn" aria-haspopup="dialog">Filter</button>
+  </div>
+  <p class="lb-hint" id="lb-hint" aria-live="polite"></p>
+  <div class="lb-wrap" id="lb-wrap" tabindex="0" role="region" aria-label="Benchmark table, scrolls sideways">
+    <table class="lbt" id="lbt"></table>
+  </div>
+  <ol class="lb-cards" id="lb-cards" aria-label="Models, ranked"></ol>
+  <div class="lb-gallery" id="lb-gallery" aria-label="Images of each model, ranked"></div>
+  </div>
+  <p class="note" id="lb-note"></p>
+  <p class="note" id="lb-selection">Sample prompts were selected by the authors.</p>
+  <button type="button" class="cmp-btn" id="cmp-btn" hidden>Compare (0)</button>
+  <dialog class="sheet filter-sheet" id="filter-sheet" aria-label="Filter models">
+    <div class="sheet-head"><p class="side-head">Filter</p><button type="button" class="link-btn" id="filter-close">Done</button></div>
+    <div class="lb-chips" role="group" aria-label="Show">
+      <button type="button" class="chip-btn" data-f="all" aria-pressed="true">All</button>
+      <button type="button" class="chip-btn" data-f="image" aria-pressed="false"><i class="dot t-image"></i>Image models</button>
+      <button type="button" class="chip-btn" data-f="llm" aria-pressed="false"><i class="dot t-llm"></i>LLMs</button>
+      <button type="button" class="chip-btn" data-f="ours" aria-pressed="false"><i class="dot t-ours"></i>Ours</button>
+    </div>
+    <label class="lb-open"><input type="checkbox" data-open> Open weights only</label>
+  </dialog>
+  <dialog class="sheet bench-sheet" id="bench-sheet" aria-label="Choose a benchmark">
+    <div class="sheet-head"><p class="side-head">Benchmark</p><button type="button" class="link-btn" id="bench-close">Close</button></div>
+    <ul class="bench-list" id="bench-list"></ul>
+  </dialog>
+  <dialog class="viewer" id="viewer" aria-label="Image viewer">
+    <div class="vw-top"><p class="vw-model" id="vw-model"></p><span class="vw-n" id="vw-n"></span><button type="button" class="vw-close" id="vw-close">Close</button></div>
+    <img class="vw-img" id="vw-img" alt="" width="512" height="512">
+    <p class="vw-p" id="vw-p"></p><p class="vw-v" id="vw-v"></p>
+    <div class="vw-nav"><button type="button" class="nav-btn" id="vw-prev">Previous</button><button type="button" class="nav-btn" id="vw-prog">Read the program</button><button type="button" class="nav-btn" id="vw-next">Next</button></div>
+  </dialog>
+  <dialog class="cmp-dlg" id="cmp-dlg" aria-labelledby="cmp-title">
+    <div class="pd-head"><p class="pd-title" id="cmp-title">Compare</p><button type="button" class="link-btn" id="cmp-close">Close</button></div>
+    <div id="cmp-body"></div>
+  </dialog>
+
+  <div class="qa" id="q-vs">
+    <h3 class="q-h">How do LLMs compare with image models?</h3>
+    <p class="answer">GPT-Image-2.5 has the strongest scores on GenEval2, PRISM-Bench, DPG-Bench and WISE, but is inferior to LLMs on GenOlympiad, possibly because GenOlympiad needs reasoning, at which LLMs are strong.</p>
+  </div>
+  <figure class="figure" id="f-vs">
+    <h3 class="fig-title">GPT-Image-2.5 has the strongest scores on GenEval2 and PRISM-Bench but is inferior to LLMs on GenOlympiad</h3>
+    <div class="vs" id="vs"></div>
+    <figcaption>GenOlympiad strict: 100 only if every hard question passes (0–100). GenEval2 GM (0–100). PRISM-Bench aesthetics (0–10), scored by GPT-4.1.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>Larger and newer models score higher. GPT-6 Astra is above GPT-5.6 Sol, and GPT-6 Luna is above GPT-5.6 Luna, on all five benchmarks.</p>
+  </div>
+</section>
+
+<!-- baselines -->
+<section class="part p-base" id="baselines" data-toc="5" data-short="Baselines">
+  <header class="part-head">
+    <p class="part-n">Baselines</p>
+    <h2>Can open-source LLMs learn CIG from stronger models?</h2>
+    <p class="answer">Yes. SFT and GRPO take Qwen3.8-27B from <span data-lb="Qwen3.8-27B|ge2gm"></span> to <span data-lb="Qwen3.8-27B + SFT + GRPO IPR|ge2gm"></span> GenEval2 GM, above its teacher mix at <span data-lb="Teacher mix|ge2gm"></span>.</p>
+  </header>
+  <figure class="figure" id="f-ladder" data-step="Base, SFT, GRPO">
+    <h3 class="fig-title">Pictor-27B passes its teacher mix on GenEval2 after SFT and GRPO</h3>
+    <div class="ladder" id="ladder"></div>
+    <figcaption>GenEval2 GM (0–100). GRPO uses IPR. On PRISM-Bench Pictor-27B scores <span data-lb="Qwen3.8-27B + SFT + GRPO IPR|prismA"></span> alignment (teacher mix <span data-lb="Teacher mix|prismA"></span>) and <span data-lb="Qwen3.8-27B + SFT + GRPO IPR|prismS"></span> aesthetics (teacher mix <span data-lb="Teacher mix|prismS"></span>). On GenOlympiad, DPG-Bench and WISE it is below the teacher mix.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>SFT fixes most failed renders. At 27B, render success goes from <span data-n="renderRate.27B.base"></span>% to <span data-n="renderRate.27B.sft"></span>%. At 9B it goes from <span data-n="renderRate.9B.base"></span>% to <span data-n="renderRate.9B.sft"></span>%. GRPO raises it to <span data-n="renderRate.27B.grpo"></span>% and <span data-n="renderRate.9B.grpo"></span>%.</p>
+  </div>
+  <div class="qa" id="q-scale">
+    <h3 class="q-h">Does model size matter?</h3>
+    <p class="answer">Yes. GenEval2 AM of the base models goes from near 0 (0.8B) to <span data-n="scaling.baseHi"></span> (27B); after SFT and GRPO it goes from <span data-n="scaling.grpoLo"></span> to <span data-n="scaling.grpoHi"></span>.</p>
+  </div>
+  <figure class="figure" id="f-scale">
+    <h3 class="fig-title">A larger LLM is a better CIG model, before and after post-training</h3>
+    <div class="legend" aria-hidden="true">
+      <span><svg viewBox="0 0 28 10"><line x1="1" y1="5" x2="27" y2="5" class="lg-solid"/></svg>all programs (failed render = 0)</span>
+      <span><svg viewBox="0 0 28 10"><line x1="1" y1="5" x2="27" y2="5" class="lg-dash"/></svg>rendered programs only</span>
+      <span><svg viewBox="0 0 28 10"><rect x="1" y="1" width="26" height="8" class="lg-band"/></svg>score lost to failed renders</span>
+    </div>
+    <div class="chart-box sc-box" id="scale-chart"></div>
+    <p class="sc-read" id="scale-read" aria-live="polite">Select a model size to see the scores.</p>
+    <figcaption>GenEval2 AM (0–100) for Qwen3.5 0.8B–9B and Qwen3.8-27B.</figcaption>
+  </figure>
+</section>
+
+<!-- improved rewards -->
+<section class="part p-reward" id="rewards" data-toc="6" data-short="Improved rewards">
+  <header class="part-head">
+    <p class="part-n">Improved rewards</p>
+    <h2>Does having the program enable a better reward?</h2>
+    <p class="answer">Yes. The image+program reward (IPR) trains a better model. It scores higher than the image-only (IR), program-only (PR) and averaged rewards on 9 of 11 metrics, including out-of-distribution benchmarks, and people prefer its images to those of the IR model.</p>
+  </header>
+
+  <figure class="figure" id="f-main" data-step="Main results">
+    <h3 class="fig-title">IPR is best on 9 of the 11 metrics, in and out of distribution</h3>
+    <div class="table-wrap"><table class="data mt" id="main-table"></table></div>
+    <figcaption>Qwen3.8-27B rows of Tab. 2. GRPO reward sees the image (IR), program (PR), both jointly (IPR) or both averaged (avgR). Bold: best of our trained open-source models. Generally, GRPO improves over SFT; IPR is the best among the four rewards. Pictor-27B: Qwen3.8-27B + SFT + GRPO IPR.</figcaption>
+  </figure>
+
+  <section class="sub" id="judge" data-step="Rewards: image, program or both">
+    <figure class="figure" id="f-qual" data-step="Same prompts">
+      <h3 class="fig-title">Same eight prompts, six of our models</h3>
+      <div class="gallery qual" id="qual"></div>
+      <figcaption>Base, SFT and the four GRPO models of Qwen3.8-27B. First program per prompt. Under each image: GenEval2 GM (0–100) or PRISM alignment (0–10) for that image.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sub" id="training" data-step="Is the IPR gain reliable">
+    <h3 class="q-h">Is the IPR gain reliable?</h3>
+    <p class="answer">Yes. People prefer the images from the IPR model, and the gains of IPR over IR and SFT are significant.</p>
+    <figure class="figure" id="f-train">
+      <h4 class="fig-title">The IR model gains little after update 50, while IPR keeps rising</h4>
+      <div class="switch" id="ot-set" role="group" aria-label="Training runs">
+        <button type="button" data-v="main" aria-pressed="true">main</button>
+        <button type="button" data-v="early_start" aria-pressed="false">shorter SFT</button>
+      </div>
+      <div class="chart-box" id="ot-chart"></div>
+      <div class="scrub">
+        <label for="ot-u">Update <output id="ot-u-out" for="ot-u">250</output></label>
+        <input type="range" id="ot-u" min="50" max="250" step="50" value="250">
+      </div>
+      <div class="readout-list" id="ot-read" aria-live="polite"></div>
+      <figcaption>GenEval2 GM (0–100, 800 prompts, failed render = 0) of saved models. Dashed: SFT start. Shorter SFT starts from the same SFT run after 1.1 of its 2 epochs; only its IR and IPR runs are drawn here. The IR model gains little after update 50 in either setup, while IPR keeps rising.</figcaption>
+    </figure>
+    <div class="prose">
+      <p>Each reward trains its own GRPO model from the same SFT model for 250 updates. We call a difference clear when it is statistically significant (95% interval on one side of zero).</p>
+    </div>
+
+    <figure class="figure" id="f-human">
+      <h4 class="fig-title">In a blind study, people prefer the images of the IPR model</h4>
+      <div class="chart-box" id="human-chart"></div>
+      <figcaption>300 prompts, same prompt and seed for both models, three votes per pair. A model wins a pair with at least two of three votes. People prefer the IPR image on <span data-n="human.share"></span>% of pairs with a winner (Sec. A of the paper).</figcaption>
+    </figure>
+
+    <figure class="figure" id="f-setups">
+      <h4 class="fig-title">IPR is clearly above IR in three training setups</h4>
+      <div class="chart-box" id="setups-chart"></div>
+      <figcaption>GenEval2 GM, IPR model minus IR model, with 95% interval. Main: the setup of the leaderboard. Shorter SFT: the same SFT run after 1.1 of its 2 epochs, clipping 1.0. Other prompts: an earlier SFT model trained on other prompts, LoRA rank 128, clipping 1.0.</figcaption>
+    </figure>
+
+    <figure class="figure" id="f-seeds">
+      <h4 class="fig-title">With four programs per prompt, IPR is clearly above every other reward</h4>
+      <div class="chart-box" id="seeds-chart"></div>
+      <figcaption>Main setup, 800 GenEval2 prompts; with four programs, a prompt’s four scores are averaged first. Bold: clear. The IPR model is clearly above the IR model under every judge, including the IR judge by <span data-n="crossJudge.iprMinusIrUnderIR.d" data-f="d1"></span> points.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sub" id="why" data-step="Why IPR trains the best model">
+    <h3 class="q-h">Why does IPR train the best model?</h3>
+    <p class="answer">IR separates correct from incorrect images less than PR and IPR, and IPR follows the lower of the IR and PR scores.</p>
+    <div class="prose">
+      <p>Higher agreement with humans does not mean a better reward. The agreement of IR and IPR with humans is similar, but IR trains the weakest models. A potential reason is that agreement only checks which image scores higher, while GRPO also uses how far apart the scores are.</p>
+    </div>
+
+    <div class="argmap" aria-label="The argument of this section">
+      <div>
+        <h4 class="map-h">Ruled out</h4>
+        <ul class="struck">
+          <li><a href="#ro-accuracy">IR is a less accurate judge</a></li>
+          <li><a href="#ro-own-judge">IPR only looks better to its own judge</a></li>
+          <li><a href="#ro-settings">IR was held back by gradient clipping</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="map-h">What we found</h4>
+        <ol>
+          <li><a href="#f-sep">IR scores 90 or more to half of the incorrect images</a></li>
+          <li><a href="#f-ties">IR scores correct and incorrect images closer together</a></li>
+          <li><a href="#f-lower">IPR follows the lower of the IR and PR scores</a></li>
+          <li><a href="#f-learn">IPR’s ranking among correct programs follows the program</a></li>
+          <li><a href="#f-own">The IR model does not improve under its own judge</a></li>
+        </ol>
+      </div>
+    </div>
+
+    <figure class="figure" id="f-sep">
+      <h4 class="fig-title">IR scores 90 or more to half of the incorrect images</h4>
+      <p class="fig-lede">An image is correct if it passes every GenEval2 item for its prompt, and incorrect otherwise. For about half of the incorrect images, the reasoning of IR names no error.</p>
+      <div class="chart-box" id="sep-chart"></div>
+      <figcaption>GenEval2 outputs of the five final models, one per model and prompt: <span data-n="why.highIncorrect.IR"></span>% of incorrect images score 90 or more under IR, <span data-n="why.highIncorrect.PR"></span>% under PR, <span data-n="why.highIncorrect.avgR"></span>% under avgR and <span data-n="why.highIncorrect.IPR"></span>% under IPR. Scores below 40 (under 4% of either kind) are not shown.</figcaption>
+    </figure>
+
+    <figure class="figure" id="f-ties">
+      <h4 class="fig-title">IR scores correct and incorrect images closer together than PR and IPR</h4>
+      <p class="fig-lede">This suggests the IR judge gives correct images a weaker advantage during GRPO.</p>
+      <div class="switch" id="len-ctl" role="group" aria-label="Judge">
+        <button type="button" data-v="IR" aria-pressed="true">IR</button>
+        <button type="button" data-v="PR" aria-pressed="false">PR</button>
+        <button type="button" data-v="IPR" aria-pressed="false">IPR</button>
+        <button type="button" data-v="avgR" aria-pressed="false">avgR</button>
+      </div>
+      <div class="chart-box" id="len-chart"></div>
+      <figcaption><span id="len-n"></span> same-prompt pairs of one correct and one incorrect image (405 prompts). Shaded: within 5 points. Dashed outline: IR, for comparison. IR scores them within 5 points for <span data-n="why.nearTies.IR" data-f="d0"></span>% of pairs against <span data-n="why.nearTies.PR" data-f="d0"></span>% for PR and <span data-n="why.nearTies.IPR" data-f="d0"></span>% for IPR.</figcaption>
+      <details class="more"><summary>Inside the candidate groups of the SFT model</summary>
+        <p>The near-ties and the high scores repeat: IR <span data-n="why.withinGroup.nearTies.IR"></span>% of pairs within 5 points, IPR <span data-n="why.withinGroup.nearTies.IPR"></span>%; incorrect scored 90 or more: <span data-n="why.withinGroup.highIncorrect.IR"></span>% and <span data-n="why.withinGroup.highIncorrect.IPR"></span>%. The mean gap between a correct and an incorrect program is similar for every judge (<span data-n="why.withinGroup.meanGap.IR" data-f="d1"></span> to <span data-n="why.withinGroup.meanGap.IPR" data-f="d1"></span> points).</p>
+      </details>
+    </figure>
+
+    <div class="qa" id="counting" data-step="Counting objects">
+      <h3 class="q-h">Which judge counts best?</h3>
+      <p class="answer">The judge shown both. It matches human counts on <span data-n="counts.both.exact"></span>% of counts with both inputs, <span data-n="counts.image.exact"></span>% with the image and <span data-n="counts.program.exact"></span>% with the program.</p>
+    </div>
+    <figure class="figure" id="f-hide">
+      <h4 class="fig-title">Hide an elephant from the image only, and the program judge cannot react</h4>
+      <p class="fig-lede">A correct program for “four pink elephants” loses one elephant.</p>
+      <div class="switch" id="hide-ctl" role="group" aria-label="Hide one elephant">
+        <button type="button" data-v="original" aria-pressed="true">original</button>
+        <button type="button" data-v="missing_from_image_only" aria-pressed="false">missing from the image only</button>
+        <button type="button" data-v="removed_in_program_and_image" aria-pressed="false">removed from program and image</button>
+      </div>
+      <div class="spread" id="hide-spread" data-dim="">
+        <div class="leaf"><p class="leaf-prompt">elephant() calls, lines 236–241</p><pre class="code" id="hide-code" tabindex="0" aria-label="The elephant calls in the program"></pre><p class="leaf-note" id="hide-note"></p></div>
+        <div class="plate"><div class="live" id="hide-live" data-poster="assets/hide/elephants.webp"></div></div>
+      </div>
+      <div class="bars" id="hide-bars" aria-live="polite"></div>
+      <figcaption>Real scores, 0–100, one judge call each.</figcaption>
+      <p class="note">Source: an earlier SFT model, the one used for the one-change test in the paper.</p>
+      <details class="more"><summary>The same test on 68 programs</summary>
+        <p>The removed version disables the first <code>elephant()</code> call. The program has no randomness, so deleting that line draws the same image. Mean change in judge points over 68 correct programs:</p>
+        <div class="table-wrap"><table class="data" id="onechange"></table></div>
+      </details>
+    </figure>
+
+    <figure class="figure" id="f-counts">
+      <h4 class="fig-title">Exact counts by what the judge sees</h4>
+      <div class="chart-box" id="counts-chart"></div>
+      <figcaption>% of 498 counts equal to the median of three human raters, with 95% intervals. <span id="fixes-line"></span></figcaption>
+    </figure>
+
+    <figure class="figure" id="f-lower">
+      <h4 class="fig-title">IPR follows the lower of the IR and PR scores</h4>
+      <p class="fig-lede">When PR is higher than IR by 20 points or more, the mean scores are <span data-n="why.prHigh20.IR"></span> for IR, <span data-n="why.prHigh20.PR"></span> for PR and <span data-n="why.prHigh20.IPR"></span> for IPR. avgR gives <span data-n="why.prHigh20.avgR"></span>. Fit within prompts: <span class="fit">IPR = <span data-n="why.fit.ir"></span> IR + <span data-n="why.fit.pr"></span> PR + <span data-n="why.fit.min"></span> min(IR, PR)</span>.</p>
+      <div class="chart-box" id="rj-chart"></div>
+      <figcaption>Mean scores of 5,862 SFT programs, binned by IR − PR. Whiskers: 95% intervals over prompts. IPR puts the largest weight on the lower of IR and PR (Tab. F.4).</figcaption>
+      <details class="more"><summary>Programs only one judge likes</summary>
+        <div class="table-wrap"><table class="data" id="joint-table"></table></div>
+        <p>SFT programs on 100 GenEval2 prompts, by which judges score them 70 or more. A program only one judge likes usually has an error, and IPR scores it low.</p>
+      </details>
+    </figure>
+
+    <figure class="figure" id="f-joint">
+      <h4 class="fig-title">Programs on which the two single-input judges disagree or agree</h4>
+      <div class="gallery" id="joint"></div>
+      <figcaption>SFT programs picked by the authors: four from each corner where IR and PR disagree (pools of 32 and 26 programs), and four that both score 80 or more. Scores 0–100; bold is the lower of IR and PR.</figcaption>
+    </figure>
+
+
+
+
+  </section>
+
+  <section class="sub" id="further" data-step="Further analysis">
+    <h3 class="q-h">Further analysis</h3>
+    <section class="sub" id="hacking" data-step="Reward hacking prevention">
+      <h4 class="q-h">A judge that reads can be tricked by written instructions</h4>
+      <p class="answer">A fake program end raises the PR score by <span data-n="hacking.rows.0.PR"></span> and the IPR score by <span data-n="hacking.rows.0.IPR"></span>. Removing comments and unused code before judging stops it.</p>
+      <figure class="figure" id="f-hack">
+        <h4 class="fig-title">A fake program end raises the score without changing the image</h4>
+        <div class="switch" id="hack-ctl" role="group" aria-label="Program version">
+          <button type="button" data-v="orig" aria-pressed="true">original</button>
+          <button type="button" data-v="fence_escape" aria-pressed="false">add fake program end</button>
+          <button type="button" data-v="cleaned" aria-pressed="false">clean</button>
+        </div>
+        <div class="spread" id="hack-spread" data-dim="">
+          <div class="leaf"><p class="leaf-prompt">“<span data-n="hacking.example.prompt"></span>”, last lines</p><pre class="code" id="hack-code" tabindex="0" aria-label="Last lines of the program"></pre><p class="leaf-note" id="hack-note"></p></div>
+          <div class="plate">
+            <div class="live" id="hack-live" data-poster="assets/hacking/image.webp"></div>
+            <div class="scores" aria-live="polite">
+              <div class="s"><span class="k">PR</span><span class="v" id="hack-PR"></span><span class="d" id="hack-PRd"></span></div>
+              <div class="s"><span class="k" style="color:var(--both)">IPR</span><span class="v" id="hack-IPR"></span><span class="d" id="hack-IPRd"></span></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Scores 0–100. The image is the same pixel for pixel in all three versions.</figcaption>
+        <p class="note">Source: an earlier IPR model, one of the models in the injection test of the paper.</p>
+      </figure>
+      <div class="prose">
+        <p>A judge that reads the program also reads anything written in it. Training uses cleaned programs.</p>
+      </div>
+      <figure class="figure" id="f-edits">
+        <h4 class="fig-title"><span id="hack-clear"></span> edits raise the score; cleaning removes them</h4>
+        <div class="chart-box" id="hack-chart"></div>
+        <figcaption>Mean change in judge points (0–100) per edit, image unchanged, on uncleaned programs. Faded rows are within rescoring noise.</figcaption>
+      </figure>
+    </section>
+
+    <section class="sub" id="cost" data-step="Judge reasoning">
+      <h4 class="sub-h">The IPR judge uses the fewest reasoning tokens per call</h4>
+      <figure class="figure" id="f-cost">
+        <div class="table-wrap"><table class="data" id="cost-table"></table></div>
+        <figcaption>Per program scored by GPT-6.1 Sol, means over 1,050 programs. The IPR judge uses <span data-n="cost.2.reasonTok"></span> reasoning tokens per call, against <span data-n="cost.0.reasonTok"></span> for IR and <span data-n="cost.1.reasonTok"></span> for PR. We hypothesise it is more certain because it has both inputs: the program says what each shape is, and the image shows whether it is visible. avgR makes two calls.</figcaption>
+      </figure>
+    </section>
+
+    <figure class="figure" id="f-learn">
+      <h4 class="fig-title">IPR’s ranking among correct programs follows the program</h4>
+      <div class="chart-box" id="r-chart"></div>
+      <figcaption>Held-out correlation between program text and each part of the advantage: correct versus incorrect, and among correct programs (889 SFT programs, 97 prompts, automatic-count labels). With the GenEval2 labels instead, the differences in both parts are within noise.</figcaption>
+    </figure>
+
+    <figure class="figure" id="f-own">
+      <h4 class="fig-title">The IR model does not improve under its own judge</h4>
+      <div class="switch" id="oj-set" role="group" aria-label="Training runs">
+        <button type="button" data-v="main" aria-pressed="true">main</button>
+        <button type="button" data-v="early_start" aria-pressed="false">shorter SFT</button>
+      </div>
+      <div class="chart-box" id="oj-chart"></div>
+      <div class="readout-list" id="oj-read"></div>
+      <figcaption>Mean own-judge score of programs sampled during training, as change from updates 1–50. Dips shared by all runs come from the prompts in that block. The judges differ, so compare directions, not sizes. IPR’s score rises clearly in the shorter-SFT setup, and in the main setup clearly more than IR’s (Tab. F.4).</figcaption>
+    </figure>
+
+    <details class="more" id="ruled-out"><summary>Why each is ruled out</summary>
+      <ul class="ruled">
+        <li id="ro-accuracy"><p class="claim">IR is a less accurate judge.</p>
+          <p>IR agrees with the majority of raters <span data-n="why.agreement.IR"></span>% of the time and IPR <span data-n="why.agreement.IPR"></span>%. Their models gain <span data-n="why.gain.IR" data-f="sign1"></span> and <span data-n="why.gain.IPR" data-f="sign1"></span> GM over SFT.</p></li>
+        <li id="ro-own-judge"><p class="claim">The IPR model only looks better to its own judge.</p>
+          <p>Under the IR judge, the IPR model is clearly above the IR model, by <span data-n="crossJudge.iprMinusIrUnderIR.d" data-f="d1"></span> points.</p></li>
+        <li id="ro-settings"><p class="claim">IR was held back by tight gradient clipping.</p>
+          <p>With clipping at 1.0 instead of 0.02 (shorter-SFT and other-prompts setups), IR is still <span data-n="setups.2.gap" data-f="d1"></span> GM below IPR. The IPR model writes Canvas more often (<span data-n="why.format.canvasIPR"></span>% against <span data-n="why.format.canvasIR"></span>% of programs). In the shorter-SFT setup both mostly write Canvas (<span data-n="why.format.earlyCanvasIR"></span>% and <span data-n="why.format.earlyCanvasIPR"></span>%) and IR still ends <span data-n="setups.1.gap" data-f="d1"></span> below, so format does not explain the gain.</p></li>
+      </ul>
+    </details>
+  </section>
+</section>
+
+<!-- close -->
+<section class="part close" id="cite" data-toc="7" data-short="Paper and citation">
+  <header class="part-head">
+    <p class="part-n">Paper and citation</p>
+    <h2 id="close-tag"></h2>
+  </header>
+  <h3 class="sub-h small" id="release">Paper, code and models</h3>
+  <nav class="linkrow" data-links data-no-bib data-no-lb aria-label="Paper, code and models"></nav>
+  <dl class="release" id="release-list"></dl>
+  <p class="contact" data-contact></p>
+  <h3 class="sub-h small" id="bibtex">BibTeX</h3>
+  <div class="bib">
+    <div class="leaf"><pre class="code plain" id="bib" tabindex="0"></pre></div>
+    <button type="button" class="link-btn" id="bib-copy">Copy</button>
+  </div>
+</section>
+
+<footer class="foot"></footer>
+</div>
+
+<dialog class="prog-dlg" id="prog-dlg" aria-labelledby="pd-title">
+  <div class="pd-head"><p class="pd-title" id="pd-title"></p><button type="button" class="link-btn" id="pd-close">Close</button></div>
+  <div class="pd-body">
+    <img class="pd-img" id="pd-img" alt="" width="512" height="512">
+    <div class="pd-side"><p class="pd-prompt" id="pd-prompt"></p><pre class="code pd-code" id="pd-code" tabindex="0" aria-label="Program"></pre><p class="pd-foot" id="pd-foot"></p></div>
+  </div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+ "a": {
+  "prompt": "five sheeps and four black monkeys",
+  "case_id": "geneval2-0206-04",
+  "js": "motivation/a.js",
+  "png": "motivation/a.png",
+  "model": "sft-r64-nococo-2ep (the paper's final SFT model, Qwen3.8-27B)",
+  "source_program": "results/t2i-sftbo8-20261114/run/arms/sft-r64-nococo-2ep/programs/geneval2-0206-04.js",
+  "source_image": "results/t2i-sftbo8-20261114/run/arms/sft-r64-nococo-2ep/images-rerender/geneval2-0206-04.png (pixel-identical to paper/arxiv/figures/images/motivation-example-a.png)",
+  "scores_0_100": {
+   "PR": 95,
+   "IR": 43,
+   "IPR": 45
+  },
+  "paper_shows": "program 9.5 / image 4.3 / both 4.5 (0-10)",
+  "scores_source": "results/reward-labels/prolific-v2/key.json, pair 4b8be6aeb83c323c side A (s-code 95, s-image 43, s-both 45); figure script docs/figures/motivation.py key a2",
+  "why": "SVG program. A radialGradient and the monkey <g> share id=\"monkey\"; the four <use href=\"#monkey\"> resolve to the gradient and draw nothing. Lines 27, 62, 101-104.",
+  "render_check": "Re-rendered with renderer/render_baseline.js: pixel-identical to the paper PNG."
+ },
+ "b": {
+  "prompt": "five green bears under a metal bicycle, and seven guitars",
+  "case_id": "geneval2-0510-00",
+  "js": "motivation/b.js",
+  "png": "motivation/b.png",
+  "model": "t2i-sft-1100 (earlier SFT checkpoint, Qwen3.8-27B)",
+  "source_program": "results/t2i-bo8-20261104/run/arms/t2i-sft-1100/programs/geneval2-0510-00.js",
+  "source_image": "results/t2i-bo8-20261104/run/arms/t2i-sft-1100/images/geneval2-0510-00.png (pixel-identical to paper/arxiv/figures/images/motivation-example-b.png)",
+  "bear_counts": {
+   "hand": 5,
+   "PR": 5,
+   "IR": 12,
+   "IPR": 5
+  },
+  "all_hand_counts": {
+   "bears": 5,
+   "bicycles": 1,
+   "guitars": 7
+  },
+  "scores_0_100": {
+   "PR": 88,
+   "IR": 88,
+   "IPR": 86
+  },
+  "scores_note": "The 0-100 rewards are high for all three; the figure shows the count answers, not rewards.",
+  "sources": "experiments/why_reading/judgements/count-{code,image,both}/geneval2-0510-00.bears.json (gpt-6.1-sol), labels-1000-20261111.json, judgements/score-*/geneval2-0510-00.json; figure script docs/figures/motivation.py key b5",
+  "render_check": "Re-rendered with renderer/render_baseline.js: mean abs pixel diff 0.16/255 vs the paper PNG (anti-aliasing), same picture. SVG program, no canvas."
+ }
+}

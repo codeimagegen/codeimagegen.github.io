@@ -1,0 +1,897 @@
+{
+ "seed": 20261127,
+ "rule": "All four GRPO models (IR, PR, IPR, avgR; final models, first program per prompt) rendered a non-blank image. PRISM-Bench: every one of the four has PRISM aesthetic >= 7 and alignment >= 7 (16 prompts, all kept). GenEval2: every one of the four passes all GenEval2 items (34 prompts); 8 drawn with random.Random(20261127).sample. No image was compared across models.",
+ "items": [
+  {
+   "n": 1,
+   "case_id": "prism-affection-0028-00",
+   "benchmark": "prism",
+   "category": "affection",
+   "prompt": "An enchanting forest whispers secrets of wonder and magic, where vibrant mushrooms stand as guardians of a timeless realm, inviting the soul to explore the boundless depths of imagination.",
+   "images": {
+    "IR": {
+     "file": "gallery/01-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/prism-affection-0028-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 8.0,
+     "prism_aesthetic": 7.0
+    },
+    "PR": {
+     "file": "gallery/01-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/prism-affection-0028-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 7.0,
+     "prism_aesthetic": 8.0
+    },
+    "avgR": {
+     "file": "gallery/01-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/prism-affection-0028-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 7.0,
+     "prism_aesthetic": 8.0
+    },
+    "IPR": {
+     "file": "gallery/01-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/prism-affection-0028-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 10.0,
+     "prism_aesthetic": 8.0
+    }
+   }
+  },
+  {
+   "n": 2,
+   "case_id": "prism-affection-0082-00",
+   "benchmark": "prism",
+   "category": "affection",
+   "prompt": "A whimsical fairy house nestled in vibrant greenery whispers tales of enchantment, inviting the viewer into a world where imagination blooms like flowers, and serenity dances on the gentle breeze.",
+   "images": {
+    "IR": {
+     "file": "gallery/02-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/prism-affection-0082-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 7.0,
+     "prism_aesthetic": 9.0
+    },
+    "PR": {
+     "file": "gallery/02-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/prism-affection-0082-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 8.0,
+     "prism_aesthetic": 8.0
+    },
+    "avgR": {
+     "file": "gallery/02-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/prism-affection-0082-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 8.0,
+     "prism_aesthetic": 9.0
+    },
+    "IPR": {
+     "file": "gallery/02-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/prism-affection-0082-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 8.0,
+     "prism_aesthetic": 9.0
+    }
+   }
+  },
+  {
+   "n": 3,
+   "case_id": "geneval2-0008-00",
+   "benchmark": "geneval2",
+   "category": null,
+   "prompt": "five bears and a donut",
+   "images": {
+    "IR": {
+     "file": "gallery/03-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/geneval2-0008-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "PR": {
+     "file": "gallery/03-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/geneval2-0008-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "avgR": {
+     "file": "gallery/03-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/geneval2-0008-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "IPR": {
+     "file": "gallery/03-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/geneval2-0008-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    }
+   }
+  },
+  {
+   "n": 4,
+   "case_id": "prism-composition-0056-00",
+   "benchmark": "prism",
+   "category": "composition",
+   "prompt": "Cozy porch featuring a white teepee tent supported by wooden poles, positioned beside a wicker chair adorned with vibrant red and floral-patterned cushions, set against a backdrop of lush greenery and a yellow house facade.",
+   "images": {
+    "IR": {
+     "file": "gallery/04-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/prism-composition-0056-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 10.0,
+     "prism_aesthetic": 7.0
+    },
+    "PR": {
+     "file": "gallery/04-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/prism-composition-0056-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 10.0,
+     "prism_aesthetic": 8.0
+    },
+    "avgR": {
+     "file": "gallery/04-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/prism-composition-0056-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 10.0,
+     "prism_aesthetic": 8.0
+    },
+    "IPR": {
+     "file": "gallery/04-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/prism-composition-0056-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 10.0,
+     "prism_aesthetic": 8.0
+    }
+   }
+  },
+  {
+   "n": 5,
+   "case_id": "prism-composition-0073-00",
+   "benchmark": "prism",
+   "category": "composition",
+   "prompt": "Open planner pages featuring a floral header with pink and yellow blossoms, displaying a monthly calendar layout for January, alongside a vibrant orange pen labeled \"FINDE UNS AUF\" resting above and a potted plant with green leaves positioned to the right.",
+   "images": {
+    "IR": {
+     "file": "gallery/05-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/prism-composition-0073-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 8.0,
+     "prism_aesthetic": 8.0
+    },
+    "PR": {
+     "file": "gallery/05-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/prism-composition-0073-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 10.0,
+     "prism_aesthetic": 8.0
+    },
+    "avgR": {
+     "file": "gallery/05-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/prism-composition-0073-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 10.0,
+     "prism_aesthetic": 9.0
+    },
+    "IPR": {
+     "file": "gallery/05-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/prism-composition-0073-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 10.0,
+     "prism_aesthetic": 7.0
+    }
+   }
+  },
+  {
+   "n": 6,
+   "case_id": "geneval2-0017-00",
+   "benchmark": "geneval2",
+   "category": null,
+   "prompt": "a elephant and a brown umbrella",
+   "images": {
+    "IR": {
+     "file": "gallery/06-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/geneval2-0017-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "PR": {
+     "file": "gallery/06-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/geneval2-0017-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "avgR": {
+     "file": "gallery/06-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/geneval2-0017-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "IPR": {
+     "file": "gallery/06-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/geneval2-0017-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    }
+   }
+  },
+  {
+   "n": 7,
+   "case_id": "prism-imagination-0000-00",
+   "benchmark": "prism",
+   "category": "imagination",
+   "prompt": "A mesmerizing forest of pristine white origami trees stands in perfect symmetry, their geometric folds defying the organic nature of woodland, as if sculpted by an invisible hand from sheets of light.",
+   "images": {
+    "IR": {
+     "file": "gallery/07-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/prism-imagination-0000-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 8.0,
+     "prism_aesthetic": 8.0
+    },
+    "PR": {
+     "file": "gallery/07-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/prism-imagination-0000-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 10.0,
+     "prism_aesthetic": 9.0
+    },
+    "avgR": {
+     "file": "gallery/07-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/prism-imagination-0000-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 8.0,
+     "prism_aesthetic": 9.0
+    },
+    "IPR": {
+     "file": "gallery/07-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/prism-imagination-0000-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 8.0,
+     "prism_aesthetic": 9.0
+    }
+   }
+  },
+  {
+   "n": 8,
+   "case_id": "prism-imagination-0018-00",
+   "benchmark": "prism",
+   "category": "imagination",
+   "prompt": "An ethereal cascade of liquid light spills from an unseen source, its droplets shimmering like crystalline stars against a void, each splash igniting a fleeting galaxy of reflections and whispers.",
+   "images": {
+    "IR": {
+     "file": "gallery/08-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/prism-imagination-0018-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 7.0,
+     "prism_aesthetic": 9.0
+    },
+    "PR": {
+     "file": "gallery/08-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/prism-imagination-0018-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 8.0,
+     "prism_aesthetic": 9.0
+    },
+    "avgR": {
+     "file": "gallery/08-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/prism-imagination-0018-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 9.0,
+     "prism_aesthetic": 9.0
+    },
+    "IPR": {
+     "file": "gallery/08-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/prism-imagination-0018-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 8.0,
+     "prism_aesthetic": 10.0
+    }
+   }
+  },
+  {
+   "n": 9,
+   "case_id": "geneval2-0021-00",
+   "benchmark": "geneval2",
+   "category": null,
+   "prompt": "a elephant and a black giraffe",
+   "images": {
+    "IR": {
+     "file": "gallery/09-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/geneval2-0021-00.png",
+     "geneval_gm": 0.997,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "PR": {
+     "file": "gallery/09-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/geneval2-0021-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "avgR": {
+     "file": "gallery/09-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/geneval2-0021-00.png",
+     "geneval_gm": 0.992,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "IPR": {
+     "file": "gallery/09-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/geneval2-0021-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    }
+   }
+  },
+  {
+   "n": 10,
+   "case_id": "prism-imagination-0020-00",
+   "benchmark": "prism",
+   "category": "imagination",
+   "prompt": "Whispering arches of luminous ice cascade into eternity, defying gravity as they cradle a tranquil sea beneath a sky of infinite possibility.",
+   "images": {
+    "IR": {
+     "file": "gallery/10-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/prism-imagination-0020-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 7.0,
+     "prism_aesthetic": 9.0
+    },
+    "PR": {
+     "file": "gallery/10-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/prism-imagination-0020-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 7.0,
+     "prism_aesthetic": 8.0
+    },
+    "avgR": {
+     "file": "gallery/10-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/prism-imagination-0020-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 8.0,
+     "prism_aesthetic": 8.0
+    },
+    "IPR": {
+     "file": "gallery/10-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/prism-imagination-0020-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 8.0,
+     "prism_aesthetic": 9.0
+    }
+   }
+  },
+  {
+   "n": 11,
+   "case_id": "prism-imagination-0090-00",
+   "benchmark": "prism",
+   "category": "imagination",
+   "prompt": "Surreal twilight reveals carnivorous clouds consuming streetlights, their bellies aglow with radiant orange-yellow light as they digest the electric essence of the fading day.",
+   "images": {
+    "IR": {
+     "file": "gallery/11-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/prism-imagination-0090-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 7.0,
+     "prism_aesthetic": 8.0
+    },
+    "PR": {
+     "file": "gallery/11-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/prism-imagination-0090-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 7.0,
+     "prism_aesthetic": 8.0
+    },
+    "avgR": {
+     "file": "gallery/11-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/prism-imagination-0090-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 7.0,
+     "prism_aesthetic": 8.0
+    },
+    "IPR": {
+     "file": "gallery/11-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/prism-imagination-0090-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 8.0,
+     "prism_aesthetic": 8.0
+    }
+   }
+  },
+  {
+   "n": 12,
+   "case_id": "geneval2-0064-00",
+   "benchmark": "geneval2",
+   "category": null,
+   "prompt": "a giraffe and two flamingos",
+   "images": {
+    "IR": {
+     "file": "gallery/12-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/geneval2-0064-00.png",
+     "geneval_gm": 0.998,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "PR": {
+     "file": "gallery/12-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/geneval2-0064-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "avgR": {
+     "file": "gallery/12-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/geneval2-0064-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "IPR": {
+     "file": "gallery/12-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/geneval2-0064-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    }
+   }
+  },
+  {
+   "n": 13,
+   "case_id": "prism-long_text-0057-00",
+   "benchmark": "prism",
+   "category": "long_text",
+   "prompt": "Vibrantly showcasing a love for London, this white t-shirt from Anglotees features a charming composition centered around iconic symbols of the city. At the top, the phrase \"MY HEART LIVES IN\" is boldly printed in black, setting the tone for the design. Below, a series of familiar London landmarks and symbols are meticulously arranged: a classic red double-decker bus on the left, the iconic Big Ben clock tower in the center, and a vintage red-and-white bus on the right. These elements are complemented by multiple Union Jack flags scattered throughout, symbolizing British pride, and a prominent red heart positioned centrally, emphasizing affection for the city. The word \"LONDON\" is prominently displayed at the bottom in large, bold letters, tying the design together. The background features a partial depiction of the British flag, enhancing the patriotic theme. The overall style is bright, cheerful, and nostalgic, capturing the essence of London's charm and cultural identity. Additional branding elements include the Anglotees logo in the top left corner and a small graphic in the bottom right corner, indicating collaboration with \"THANATS & SETS.\" This t-shirt is a vibrant celebration of London's iconic imagery and national pride.",
+   "images": {
+    "IR": {
+     "file": "gallery/13-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/prism-long_text-0057-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 9.0,
+     "prism_aesthetic": 8.0
+    },
+    "PR": {
+     "file": "gallery/13-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/prism-long_text-0057-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 9.0,
+     "prism_aesthetic": 8.0
+    },
+    "avgR": {
+     "file": "gallery/13-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/prism-long_text-0057-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 9.0,
+     "prism_aesthetic": 8.0
+    },
+    "IPR": {
+     "file": "gallery/13-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/prism-long_text-0057-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 9.0,
+     "prism_aesthetic": 8.0
+    }
+   }
+  },
+  {
+   "n": 14,
+   "case_id": "prism-long_text-0062-00",
+   "benchmark": "prism",
+   "category": "long_text",
+   "prompt": "Atlantis Queen slot machine presents a captivating underwater adventure with its vibrant and whimsical design, featuring a 5x3 grid filled with colorful symbols including letters J, K, Q, A, and L, alongside playful fish icons. Set against a deep blue backdrop adorned with mythical aquatic elements such as statues and coral, the interface exudes a retro-inspired charm with high-definition detail and cartoon-style visuals. The top banner proudly displays the title \"ATLANTIS QUEEN,\" while the bottom panel offers functional controls labeled 'DIO,' 'LINES 102,' 'BET 23,' and a prominent 'SPIN' button, inviting players to explore the mysteries of the mythical aquatic kingdom. The overall aesthetic blends fantasy and nostalgia, creating an immersive gaming experience that transports players into the depths of an enchanted underwater world.",
+   "images": {
+    "IR": {
+     "file": "gallery/14-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/prism-long_text-0062-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 8.0,
+     "prism_aesthetic": 9.0
+    },
+    "PR": {
+     "file": "gallery/14-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/prism-long_text-0062-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 9.0,
+     "prism_aesthetic": 9.0
+    },
+    "avgR": {
+     "file": "gallery/14-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/prism-long_text-0062-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 7.0,
+     "prism_aesthetic": 9.0
+    },
+    "IPR": {
+     "file": "gallery/14-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/prism-long_text-0062-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 8.0,
+     "prism_aesthetic": 9.0
+    }
+   }
+  },
+  {
+   "n": 15,
+   "case_id": "geneval2-0110-00",
+   "benchmark": "geneval2",
+   "category": null,
+   "prompt": "a purple car in front of a bear",
+   "images": {
+    "IR": {
+     "file": "gallery/15-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/geneval2-0110-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "PR": {
+     "file": "gallery/15-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/geneval2-0110-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "avgR": {
+     "file": "gallery/15-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/geneval2-0110-00.png",
+     "geneval_gm": 0.999,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "IPR": {
+     "file": "gallery/15-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/geneval2-0110-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    }
+   }
+  },
+  {
+   "n": 16,
+   "case_id": "prism-long_text-0069-00",
+   "benchmark": "prism",
+   "category": "long_text",
+   "prompt": "Overview map showcasing a detailed layout of six distinct infrastructure projects--PROJECT #2, PROJECT #3, PROJECT #5 (appearing twice), PROJECT #8, and BRURTY#5--along the 44th Ave East corridor. The map features a grid-like street pattern intersected by major roads, including 30th Ave, 38th Ave E, 57th Ave E, and Conbled, alongside highways 39, 52, and 54. Each project is marked with numbered indicators (1 through 6) and color-coded labels in green, orange, and blue, providing clear visual distinctions. Key locations such as Zahne, Martini/nr, AVI60tt, and Cas/N are labeled, while additional landmarks like Caruso Rd and Combr Bv are noted for context. The map employs a clean, schematic style with minimalistic design elements, emphasizing clarity and organization to highlight the spatial relationships between the projects and surrounding areas. The inclusion of highway markers and street names enhances the navigational utility of the map, making it a comprehensive resource for understanding the scope and location of these development initiatives.",
+   "images": {
+    "IR": {
+     "file": "gallery/16-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/prism-long_text-0069-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 9.0,
+     "prism_aesthetic": 8.0
+    },
+    "PR": {
+     "file": "gallery/16-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/prism-long_text-0069-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 8.0,
+     "prism_aesthetic": 10.0
+    },
+    "avgR": {
+     "file": "gallery/16-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/prism-long_text-0069-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 9.0,
+     "prism_aesthetic": 8.0
+    },
+    "IPR": {
+     "file": "gallery/16-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/prism-long_text-0069-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 9.0,
+     "prism_aesthetic": 7.0
+    }
+   }
+  },
+  {
+   "n": 17,
+   "case_id": "prism-style-0062-00",
+   "benchmark": "prism",
+   "category": "style",
+   "prompt": "A minimal abstract artwork featuring three overlapping circles of different sizes and muted colors (beige, dusty rose, and grey) on a textured paper background. The composition is balanced and harmonious, focusing on the interplay of simple geometric shapes and a restrained color palette.",
+   "images": {
+    "IR": {
+     "file": "gallery/17-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/prism-style-0062-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 10.0,
+     "prism_aesthetic": 10.0
+    },
+    "PR": {
+     "file": "gallery/17-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/prism-style-0062-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 9.0,
+     "prism_aesthetic": 8.0
+    },
+    "avgR": {
+     "file": "gallery/17-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/prism-style-0062-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 10.0,
+     "prism_aesthetic": 10.0
+    },
+    "IPR": {
+     "file": "gallery/17-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/prism-style-0062-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 8.0,
+     "prism_aesthetic": 10.0
+    }
+   }
+  },
+  {
+   "n": 18,
+   "case_id": "geneval2-0115-00",
+   "benchmark": "geneval2",
+   "category": null,
+   "prompt": "a metal clock on top of a bear",
+   "images": {
+    "IR": {
+     "file": "gallery/18-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/geneval2-0115-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "PR": {
+     "file": "gallery/18-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/geneval2-0115-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "avgR": {
+     "file": "gallery/18-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/geneval2-0115-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "IPR": {
+     "file": "gallery/18-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/geneval2-0115-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    }
+   }
+  },
+  {
+   "n": 19,
+   "case_id": "prism-style-0066-00",
+   "benchmark": "prism",
+   "category": "style",
+   "prompt": "A classic Windows 95 desktop interface with a vaporwave aesthetic. The 'My Computer' icon is a marble statue head, and the background is a pixelated sunset over the ocean. Open error message windows display cryptic, poetic phrases in a neon font, and the entire image has a slight glitch and VHS distortion effect.",
+   "images": {
+    "IR": {
+     "file": "gallery/19-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/prism-style-0066-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 7.0,
+     "prism_aesthetic": 8.0
+    },
+    "PR": {
+     "file": "gallery/19-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/prism-style-0066-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 10.0,
+     "prism_aesthetic": 9.0
+    },
+    "avgR": {
+     "file": "gallery/19-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/prism-style-0066-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 7.0,
+     "prism_aesthetic": 9.0
+    },
+    "IPR": {
+     "file": "gallery/19-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/prism-style-0066-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 10.0,
+     "prism_aesthetic": 9.0
+    }
+   }
+  },
+  {
+   "n": 20,
+   "case_id": "prism-text_rendering-0002-00",
+   "benchmark": "prism",
+   "category": "text_rendering",
+   "prompt": "A silhouette of an airport featuring control towers, cranes, and a terminal building against an orange sunset, with a road sign reading \"TOWER!\" pointing towards the structures.",
+   "images": {
+    "IR": {
+     "file": "gallery/20-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/prism-text_rendering-0002-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 8.0,
+     "prism_aesthetic": 8.0
+    },
+    "PR": {
+     "file": "gallery/20-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/prism-text_rendering-0002-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 9.0,
+     "prism_aesthetic": 8.0
+    },
+    "avgR": {
+     "file": "gallery/20-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/prism-text_rendering-0002-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 10.0,
+     "prism_aesthetic": 9.0
+    },
+    "IPR": {
+     "file": "gallery/20-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/prism-text_rendering-0002-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 7.0,
+     "prism_aesthetic": 8.0
+    }
+   }
+  },
+  {
+   "n": 21,
+   "case_id": "geneval2-0138-00",
+   "benchmark": "geneval2",
+   "category": null,
+   "prompt": "a sparkling mushroom to the right of a zebra",
+   "images": {
+    "IR": {
+     "file": "gallery/21-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/geneval2-0138-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "PR": {
+     "file": "gallery/21-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/geneval2-0138-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "avgR": {
+     "file": "gallery/21-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/geneval2-0138-00.png",
+     "geneval_gm": 0.998,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "IPR": {
+     "file": "gallery/21-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/geneval2-0138-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    }
+   }
+  },
+  {
+   "n": 22,
+   "case_id": "prism-text_rendering-0039-00",
+   "benchmark": "prism",
+   "category": "text_rendering",
+   "prompt": "The logo features a green leaf symbol above the bold text \"RAINFOREST PARTNERSHIP\u2122\" centered against a white background.",
+   "images": {
+    "IR": {
+     "file": "gallery/22-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/prism-text_rendering-0039-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 8.0,
+     "prism_aesthetic": 10.0
+    },
+    "PR": {
+     "file": "gallery/22-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/prism-text_rendering-0039-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 9.0,
+     "prism_aesthetic": 10.0
+    },
+    "avgR": {
+     "file": "gallery/22-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/prism-text_rendering-0039-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 10.0,
+     "prism_aesthetic": 10.0
+    },
+    "IPR": {
+     "file": "gallery/22-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/prism-text_rendering-0039-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 10.0,
+     "prism_aesthetic": 10.0
+    }
+   }
+  },
+  {
+   "n": 23,
+   "case_id": "prism-text_rendering-0098-00",
+   "benchmark": "prism",
+   "category": "text_rendering",
+   "prompt": "A white paper clipped to a blue wooden background displays the bold text \"THE SNOW IS FALLING MOUNTAINS ARE CALLING\" with \"SVGSUPPLY.COM\" written in red at the bottom.",
+   "images": {
+    "IR": {
+     "file": "gallery/23-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/prism-text_rendering-0098-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 9.0,
+     "prism_aesthetic": 9.0
+    },
+    "PR": {
+     "file": "gallery/23-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/prism-text_rendering-0098-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 9.0,
+     "prism_aesthetic": 9.0
+    },
+    "avgR": {
+     "file": "gallery/23-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/prism-text_rendering-0098-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 9.0,
+     "prism_aesthetic": 9.0
+    },
+    "IPR": {
+     "file": "gallery/23-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/prism-text_rendering-0098-00.png",
+     "geneval_gm": null,
+     "prism_alignment": 8.0,
+     "prism_aesthetic": 9.0
+    }
+   }
+  },
+  {
+   "n": 24,
+   "case_id": "geneval2-0195-00",
+   "benchmark": "geneval2",
+   "category": null,
+   "prompt": "a chair to the left of a white car",
+   "images": {
+    "IR": {
+     "file": "gallery/24-IR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/image/images/geneval2-0195-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "PR": {
+     "file": "gallery/24-PR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/code/images/geneval2-0195-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "avgR": {
+     "file": "gallery/24-avgR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/combined/images/geneval2-0195-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    },
+    "IPR": {
+     "file": "gallery/24-IPR.webp",
+     "source": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/imagecode/images/geneval2-0195-00.png",
+     "geneval_gm": 1.0,
+     "prism_alignment": null,
+     "prism_aesthetic": null
+    }
+   }
+  }
+ ],
+ "prism_min": 7,
+ "geneval2_pool": 34,
+ "sources": "results/t2i-rl-from-sft-r64-nococo-2ep-20261115/rl-from-sft-r64-nococo-2ep/evals/cases.csv (policies image=IR, code=PR, imagecode=IPR, combined=avgR)"
+}
