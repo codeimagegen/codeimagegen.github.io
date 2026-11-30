@@ -20,7 +20,7 @@
      page.js, so browsers do not keep an old cached copy of one file next to a new copy of another.
      Also bump the two ?v= values in the <noscript> fallback below. -->
 <script>
-window.ASSET_VERSION = "20261130v5";
+window.ASSET_VERSION = "20261130v12";
 // preview only: ?layout=standard shows the 16px abstract under a full-size teaser. Remove once chosen.
 if (/layout=standard/.test(location.search)) document.documentElement.classList.add("std");
 (function (v) {
@@ -63,7 +63,7 @@ if (/layout=standard/.test(location.search)) document.documentElement.classList.
   <nav class="linkrow" data-links aria-label="Leaderboard, paper, code and models"></nav>
   <figure class="mosaic-fig">
     <div class="mosaic" id="mosaic" aria-label="21 images, each drawn by a program"></div>
-    <figcaption>In code-based image generation (CIG), an LLM writes a program and a fixed renderer draws it. Select an image to read its program.</figcaption>
+    <figcaption>Code-based image generation (CIG): an LLM writes a program, a renderer draws it.<br>Select an image to read its program.</figcaption>
   </figure>
 </header>
 
@@ -221,6 +221,7 @@ if (/layout=standard/.test(location.search)) document.documentElement.classList.
   <p class="lb-legend" aria-label="Colour key">
     <span><svg class="im-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>Image model</span><span><i class="dot t-llm"></i>LLM</span>
     <span><i class="dot t-ours"></i>Ours, <b style="color:var(--both)">IPR</b> in green</span></p>
+  <p class="lb-key">Ours: <b>Pictor-27B</b> is Qwen3.8-27B after SFT, then GRPO with the image+program reward (IPR). Pictor-27B-SFT is the model after SFT only. Pictor-27B-IR, -PR and -avgR replace IPR with the image-only, program-only or averaged reward. Pictor-9B starts from Qwen3.5-9B.</p>
   <div class="lb-bar" id="lb-bar">
     <div class="lb-bench" id="lb-bench" role="group" aria-label="Benchmark"></div>
     <div class="lb-view" id="lb-view" role="group" aria-label="View">
@@ -247,7 +248,6 @@ if (/layout=standard/.test(location.search)) document.documentElement.classList.
   <div class="lb-gallery" id="lb-gallery" aria-label="Images of each model, ranked"></div>
   </div>
   <p class="note" id="lb-note"></p>
-  <p class="note" id="lb-selection">Sample prompts were selected by the authors.</p>
   <button type="button" class="cmp-btn" id="cmp-btn" hidden>Compare (0)</button>
   <dialog class="sheet filter-sheet" id="filter-sheet" aria-label="Filter models">
     <div class="sheet-head"><p class="side-head">Filter</p><button type="button" class="link-btn" id="filter-close">Done</button></div>

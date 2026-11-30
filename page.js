@@ -1633,7 +1633,7 @@ async function initLeaderboard() {
   const barColor = (m) => (rewardOf(m) === "IPR" ? "var(--both)" : "var(--fam-llm)");
   const TYPE = { image: ["Image model", "image"], frontier: ["Frontier LLM", "llm"], small: ["Small LLM", "llm"], teacher: ["Teacher", "llm"], ours: ["Ours", "ours"] };
   // Quiet labels: plain muted text after the name; ours is shown by the left bar, not a label.
-  const typePill = (m) => (m.group === "ours" ? '<span class="ttext">ours</span>' : `<span class="ttext">${TYPE[m.group][0].replace(/^(Image model|Teacher)$/, (x) => x.toLowerCase()).replace(/ LLM$/, " LLM").replace(/^Frontier/, "frontier").replace(/^Small/, "small")}</span>`);
+  const typePill = (m) => (m.group === "ours" ? `<span class="ttext">${esc(/ \+ /.test(m.name) ? m.name.replace(/^\S+ \+ /, "") : m.name + " base")}</span>` : `<span class="ttext">${TYPE[m.group][0].replace(/^(Image model|Teacher)$/, (x) => x.toLowerCase()).replace(/ LLM$/, " LLM").replace(/^Frontier/, "frontier").replace(/^Small/, "small")}</span>`);
   const openPill = (m) => (m.open ? '<span class="ttext">open weights</span>' : "");
   const rankCell = (r) => (r && r <= 3 ? `<b class="rk-top">${r}</b>` : (r ?? "–"));
   const oursCls = (m) => (m.group !== "ours" ? "" : " ours" + (rewardOf(m) ? " r-" + rewardOf(m) : ""));
@@ -1720,9 +1720,10 @@ async function initLeaderboard() {
     const row = (m) => {
       const has = hasImgs(m), isOpen = has && st.expanded === m.name;
       const label = abbr(m); // ponytail: Pictor names in every sort order
-      const name = nameHTML(m, label, `nm-t${st.sort === "paper" && m.indent ? " ind" + m.indent : ""}`) +
-        typePill(m) + openPill(m) + (m.link ? `<a class="mlink" href="${esc(m.link)}" title="Model on Hugging Face">Model</a>` : "") +
-        "";
+      // ponytail: the Hugging Face link is a small arrow inside the name line, so the recipe line stays short.
+      const hf = m.link ? `<a class="hf-arrow" href="${esc(m.link)}" title="Download from Hugging Face" aria-label="${esc(label)} on Hugging Face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>` : "";
+      const name = nameHTML(m, label, `nm-t${st.sort === "paper" && m.indent ? " ind" + m.indent : ""}`).replace(/<\/span>$/, hf + "</span>") +
+        typePill(m) + openPill(m);
       const cells = cols.map((c) => {
         const v = m[c.key], isBest = typeof v === "number" && v === best[c.key];
         const bar = c.key === mainKey() && typeof v === "number" ? `<span class="sbar" style="width:${(100 * v) / maxMain}%;background:${barColor(m)}"></span>` : "";
@@ -1976,9 +1977,8 @@ async function initLeaderboard() {
   phone.addEventListener("change", draw);
   new ResizeObserver(() => tbl.style.setProperty("--wrapw", wrap.clientWidth + "px")).observe(wrap);
   draw();
-  $("#lb-selection").textContent = P.samplesSelection === "authors" ? "Sample prompts were selected by the authors." : "Sample prompts were chosen with a seeded shuffle.";
   const d = new Date(L.updated + "T00:00:00");
-  $("#lb-note").textContent = `Last updated: ${d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. One sample per prompt; a prompt that yields no image scores 0. Valid: % of prompts that yield an image. Bold: best among shown models. The bar shows the selected score relative to the best shown. Ours: Qwen base models and the models we post-trained from them. Qwen-27B = Qwen3.8-27B, Qwen-9B = Qwen3.5-9B; IR, PR, avgR, IPR = SFT then GRPO with that reward; F = Flash.`;
+  $("#lb-note").textContent = `Last updated: ${d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. One sample per prompt; a prompt that yields no image scores 0. Valid: % of prompts that yield an image. Bold: best among shown models. The bar shows the selected score relative to the best shown. F = Flash.`;
   window.addEventListener("hashchange", () => { if (readHash()) { draw(); } });
 
   // One frontier LLM against the two image models, on three benchmark scores.
