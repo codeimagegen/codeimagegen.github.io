@@ -1041,3 +1041,6 @@ table.data.mt thead tr + tr th:first-child { text-align: right; }
 .hf-arrow { display: inline-flex; vertical-align: -1px; margin-left: 5px; color: var(--muted); }
 .hf-arrow svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .hf-arrow:hover { color: var(--both); }
+.ed-prompt-d { margin-top: 4px; }
+.ed-prompt-d summary { cursor: pointer; color: var(--muted); }
+.ed-prompt-d[open] span { display: block; margin-top: 4px; }

@@ -20,7 +20,7 @@
      page.js, so browsers do not keep an old cached copy of one file next to a new copy of another.
      Also bump the two ?v= values in the <noscript> fallback below. -->
 <script>
-window.ASSET_VERSION = "20261130v13";
+window.ASSET_VERSION = "20261201v1";
 // preview only: ?layout=standard shows the 16px abstract under a full-size teaser. Remove once chosen.
 if (/layout=standard/.test(location.search)) document.documentElement.classList.add("std");
 (function (v) {
@@ -126,7 +126,6 @@ if (/layout=standard/.test(location.search)) document.documentElement.classList.
       <div class="verdict" aria-live="polite"><span class="ringed"><span class="big"></span></span><span class="unit"></span><span class="verdict-mark"></span><span class="pencil-note"></span></div>
     </div>
     <figcaption>Real programs and real judge answers. Faded: what this judge is not shown. Monkeys score 0–10.</figcaption>
-    <p class="note">Source: bears from an earlier SFT model; monkeys from the final SFT model.</p>
   </figure>
   <div class="prose">
     <p>An image-only judge struggles to tell what a crude shape is meant to be. A program-only judge struggles to tell whether an object in the code is visible.</p>
@@ -150,7 +149,6 @@ if (/layout=standard/.test(location.search)) document.documentElement.classList.
     </div>
     <div class="thumbs" id="thumbs" role="group" aria-label="Choose a program"></div>
     <figcaption>The 21 images of the paper teaser, in its order. Programs run in your browser in a sandbox with no network.</figcaption>
-    <p class="note" id="teaser-source">Source: IPR GRPO models of Qwen3.8-27B at update 250, temperature 1.0. Programs 1, 4, 18 and 21 come from the IPR model of the other-prompts setup, trained from an earlier SFT model.</p>
   </figure>
   <div class="prose">
     <p>The model reads a text prompt and writes a JavaScript program. The renderer is headless Chrome. It opens a blank 512&times;512 page with no network and runs the program for at most 60 seconds. Rendering is deterministic, so a better image needs a better program.</p>
@@ -168,7 +166,7 @@ if (/layout=standard/.test(location.search)) document.documentElement.classList.
       <button type="button" class="link-btn" id="ed-reset">Reset</button>
     </div></div>
     </div>
-    <figcaption>Prompt: <span id="ed-prompt"></span> Each control replaces one value in the program (underlined), and the same renderer draws it again. Program 11 of the set above.</figcaption>
+    <figcaption>Each control changes one value in the program (underlined), and the renderer draws it again. <details class="ed-prompt-d"><summary>Prompt</summary><span id="ed-prompt"></span></details></figcaption>
   </figure>
 </section>
 
@@ -451,7 +449,6 @@ if (/layout=standard/.test(location.search)) document.documentElement.classList.
       </div>
       <div class="bars" id="hide-bars" aria-live="polite"></div>
       <figcaption>Real scores, 0–100, one judge call each.</figcaption>
-      <p class="note">Source: an earlier SFT model, the one used for the one-change test in the paper.</p>
       <details class="more"><summary>The same test on 68 programs</summary>
         <p>The removed version disables the first <code>elephant()</code> call. The program has no randomness, so deleting that line draws the same image. Mean change in judge points over 68 correct programs:</p>
         <div class="table-wrap"><table class="data" id="onechange"></table></div>
@@ -478,7 +475,7 @@ if (/layout=standard/.test(location.search)) document.documentElement.classList.
     <figure class="figure" id="f-joint">
       <h4 class="fig-title">Programs on which the two single-input judges disagree or agree</h4>
       <div class="gallery" id="joint"></div>
-      <figcaption>SFT programs picked by the authors: four from each corner where IR and PR disagree (pools of 32 and 26 programs), and four that both score 80 or more. Scores 0–100; bold is the lower of IR and PR.</figcaption>
+      <figcaption>SFT programs: four from each case where IR and PR disagree, and four that both score 80 or more. Scores 0–100; bold is the lower of IR and PR.</figcaption>
     </figure>
 
 
@@ -509,7 +506,6 @@ if (/layout=standard/.test(location.search)) document.documentElement.classList.
           </div>
         </div>
         <figcaption>Scores 0–100. The image is the same pixel for pixel in all three versions.</figcaption>
-        <p class="note">Source: an earlier IPR model, one of the models in the injection test of the paper.</p>
       </figure>
       <div class="prose">
         <p>A judge that reads the program also reads anything written in it. Training uses cleaned programs.</p>
