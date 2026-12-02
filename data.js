@@ -7,8 +7,8 @@ window.PAPER = {
   // Links, edited here only. Used by the hero link row and the release block.
   // A value of "#" or "TBD" shows as "coming soon" (muted, not clickable).
   release: {
-    pdf: "#",          // paper PDF
-    arxiv: "#",        // arXiv abstract page
+    pdf: "https://arxiv.org/pdf/2612.02434",         // paper PDF
+    arxiv: "https://arxiv.org/abs/2612.02434",      // arXiv abstract page
     github: "https://github.com/codeimagegen/codeimagegen", // code repository
     huggingface: "https://huggingface.co/CodeImageGen",  // models (7) and the SFT dataset
     data: "https://huggingface.co/datasets/CodeImageGen/Pictor-SFT-35k",  // SFT set
@@ -36,7 +36,7 @@ window.PAPER = {
   bibtex: `@article{wang2026cig,
   title   = {Code-based Image Generation: Benchmarking, Baselines, and Improved Rewards},
   author  = {Wang, Nicole and Liang, Zhanhao and Leng, Xingjian and Zheng, Liang},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  journal = {arXiv preprint arXiv:2612.02434},
   year    = {2026}
 }`,
 
