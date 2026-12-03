@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32"><rect x="5" y="3" width="22" height="26" rx="2" fill="#2F5D3A"/><path d="M10 12h12M10 18h8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="96" fill="#5b8a63"/>
+  <!-- code brackets -->
+  <path d="M150 140 L80 256 L150 372" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M362 140 L432 256 L362 372" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- picture inside: frame, sun, hills -->
+  <rect x="172" y="176" width="168" height="160" rx="18" fill="#eef4ee"/>
+  <circle cx="292" cy="220" r="20" fill="#e8b04a"/>
+  <path d="M172 318 L228 252 L266 294 L292 268 L340 318 L340 318 Q340 336 322 336 L190 336 Q172 336 172 318 Z" fill="#3f6b48"/>
+</svg>
