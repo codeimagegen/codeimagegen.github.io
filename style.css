@@ -116,6 +116,7 @@ dialog.sheet .theme-switch { margin: 1rem 0 0; }
 .hero-title > span { display: block; }
 .hero-title .nw { white-space: nowrap; }
 .hero-authors { font-size: 14.5px; line-height: 1.5; margin: var(--s2) 0 0; }
+.hero-authors a { color: inherit; }
 .hero-affil { color: var(--muted); font-size: 13.5px; }
 .linkrow { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 18px 0 24px; }
 .pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 20px; border-radius: 999px;
